@@ -62,6 +62,12 @@ export default function Navbar() {
                                 >
                                     Feedback
                                 </NavLink>
+                                <NavLink
+                                    to="/ai-assistant"
+                                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                                >
+                                    AI Assistant
+                                </NavLink>
                             </>
                         )}
                     </nav>

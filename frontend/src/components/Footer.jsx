@@ -20,6 +20,7 @@ export default function Footer() {
                     <Link to={user ? '/schemes' : '/login'}>Welfare schemes</Link>
                     <Link to={user ? '/projects' : '/login'}>Municipal projects</Link>
                     <Link to={user ? '/feedback' : '/login'}>Citizen feedback</Link>
+                    <Link to={user ? '/ai-assistant' : '/login'}>AI scheme assistant</Link>
                 </div>
                 <div>
                     <h4>Account</h4>
@@ -27,8 +28,8 @@ export default function Footer() {
                         <Link to="/schemes">Your dashboard</Link>
                     ) : (
                         <>
-                            <Link to="/login">Login</Link>
-                            <Link to="/register">Register</Link>
+                            <Link to="/login" className="footer-link">Login</Link>
+                            <Link to="/register" className="footer-link">Register</Link>
                         </>
                     )}
                 </div>

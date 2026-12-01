@@ -8,6 +8,7 @@ import RegisterPage from './pages/RegisterPage';
 import SchemesPage from './pages/SchemesPage';
 import ProjectsPage from './pages/ProjectsPage';
 import FeedbackPage from './pages/FeedbackPage';
+import AiAssistantPage from './pages/AiAssistantPage';
 
 function ProtectedRoute({ children }) {
     const user = getStoredUser();
@@ -46,6 +47,14 @@ export default function App() {
                     element={
                         <ProtectedRoute>
                             <FeedbackPage />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/ai-assistant"
+                    element={
+                        <ProtectedRoute>
+                            <AiAssistantPage />
                         </ProtectedRoute>
                     }
                 />
