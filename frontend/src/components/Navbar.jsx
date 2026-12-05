@@ -11,7 +11,14 @@ export function BrandLogo() {
                 </linearGradient>
             </defs>
             <rect width="32" height="32" rx="10" fill="url(#nd-g)" />
-            <path d="M7 24V13l5-3v14M13 24V8l6-3v19M20 24V14l5 3v7" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+            <path
+                d="M7 24V13l5-3v14M13 24V8l6-3v19M20 24V14l5 3v7"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+            />
         </svg>
     );
 }
@@ -67,6 +74,12 @@ export default function Navbar() {
                                     className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                                 >
                                     AI Assistant
+                                </NavLink>
+                                <NavLink
+                                    to="/map"
+                                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                                >
+                                    Map
                                 </NavLink>
                             </>
                         )}

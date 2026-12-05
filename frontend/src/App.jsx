@@ -9,7 +9,7 @@ import SchemesPage from './pages/SchemesPage';
 import ProjectsPage from './pages/ProjectsPage';
 import FeedbackPage from './pages/FeedbackPage';
 import AiAssistantPage from './pages/AiAssistantPage';
-
+import ProjectsMapPage from './pages/ProjectsMapPage';
 function ProtectedRoute({ children }) {
     const user = getStoredUser();
     if (!user) {
@@ -58,6 +58,10 @@ export default function App() {
                         </ProtectedRoute>
                     }
                 />
+                import ProjectsMapPage from './pages/ProjectsMapPage';
+
+                // Inside your Router / Routes definition:
+                <Route path="/map" element={<ProjectsMapPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Footer />
