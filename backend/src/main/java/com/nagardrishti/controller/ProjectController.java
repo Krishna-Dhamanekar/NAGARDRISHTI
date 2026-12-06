@@ -1,6 +1,7 @@
 package com.nagardrishti.controller;
 
 import com.nagardrishti.entity.Project;
+import com.nagardrishti.service.ProjectInsightService;
 import com.nagardrishti.service.ProjectService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,9 +18,11 @@ import java.util.Map;
 public class ProjectController {
 
     private final ProjectService projectService;
+    private final ProjectInsightService projectInsightService;
 
-    public ProjectController(ProjectService projectService) {
+    public ProjectController(ProjectService projectService, ProjectInsightService projectInsightService) {
         this.projectService = projectService;
+        this.projectInsightService = projectInsightService;
     }
 
     @GetMapping
@@ -40,12 +43,21 @@ public class ProjectController {
     }
 
     @GetMapping("/stats")
-    public ResponseEntity getProjectStats(
+    public ResponseEntity<?> getProjectStats(
             @RequestParam(required = false) String pincode,
             @RequestParam(required = false) String zone) {
         List<Project> targetProjects = (pincode != null || zone != null)
                 ? projectService.searchByLocality(pincode != null ? pincode : "", zone != null ? zone : "")
                 : projectService.getAllProjects();
         return ResponseEntity.ok(projectService.getProjectStats(targetProjects));
+    }
+
+    @GetMapping("/{id}/insights")
+    public ResponseEntity<?> getProjectInsights(@PathVariable String id) {
+        List<String> insights = projectInsightService.generateInsightsForProject(id);
+        return ResponseEntity.ok(Map.of(
+                "projectId", id,
+                "insights", insights
+        ));
     }
 }

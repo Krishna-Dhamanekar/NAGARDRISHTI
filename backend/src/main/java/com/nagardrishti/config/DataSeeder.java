@@ -42,16 +42,25 @@ public class DataSeeder implements CommandLineRunner {
                     .build());
         }
 
-        if (schemeRepository.count() == 0 && projectRepository.count() == 0) {
-            InputStream is = new ClassPathResource("seed_data.json").getInputStream();
-            Map<String, Object> data = objectMapper.readValue(is, new TypeReference<>() {});
+        InputStream is = new ClassPathResource("seed_data.json").getInputStream();
+        Map<String, Object> data = objectMapper.readValue(is, new TypeReference<>() {});
 
+        if (schemeRepository.count() == 0 && data.get("schemes") != null) {
             List<Scheme> schemes = objectMapper.convertValue(data.get("schemes"), new TypeReference<>() {});
-            List<Project> projects = objectMapper.convertValue(data.get("projects"), new TypeReference<>() {});
-
             schemeRepository.saveAll(schemes);
-            projectRepository.saveAll(projects);
-            System.out.println("Seeded " + schemes.size() + " schemes and " + projects.size() + " projects.");
+            System.out.println("Seeded " + schemes.size() + " schemes.");
+        }
+
+        if (data.get("projects") != null) {
+            List<Project> projects = objectMapper.convertValue(data.get("projects"), new TypeReference<>() {});
+            int addedCount = 0;
+            for (Project project : projects) {
+                if (project.getId() != null && !projectRepository.existsById(project.getId())) {
+                    projectRepository.save(project);
+                    addedCount++;
+                }
+            }
+            System.out.println("Seeded " + addedCount + " new projects (total in JSON: " + projects.size() + ").");
         }
     }
 }

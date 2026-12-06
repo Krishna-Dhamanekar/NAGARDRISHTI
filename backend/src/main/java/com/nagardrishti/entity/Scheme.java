@@ -13,7 +13,7 @@ public class Scheme {
 
     private String name;
     private String shortTitle;
-    private String level;
+    private String level; // e.g., State, Central, BBMP
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "scheme_categories", joinColumns = @JoinColumn(name = "scheme_id"))
@@ -31,4 +31,13 @@ public class Scheme {
     private Integer maxAge;
     private String gender;
     private String occupation;
+    private String targetCategory; // e.g., SC, ST, OBC, General, Any
+
+    @Column(length = 1000)
+    private String eligibilityNotes;
+
+    @Column(length = 1000)
+    private String requiredDocuments;
+
+    private String applyUrl;
 }
