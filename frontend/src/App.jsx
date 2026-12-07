@@ -10,6 +10,8 @@ import ProjectsPage from './pages/ProjectsPage';
 import FeedbackPage from './pages/FeedbackPage';
 import AiAssistantPage from './pages/AiAssistantPage';
 import ProjectsMapPage from './pages/ProjectsMapPage';
+import { LanguageProvider } from './context/LanguageContext';
+
 function ProtectedRoute({ children }) {
     const user = getStoredUser();
     if (!user) {
@@ -20,51 +22,50 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
     return (
-        <BrowserRouter>
-            <Navbar />
-            <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-                <Route
-                    path="/schemes"
-                    element={
-                        <ProtectedRoute>
-                            <SchemesPage />
-                        </ProtectedRoute>
-                    }
-                />
-                <Route
-                    path="/projects"
-                    element={
-                        <ProtectedRoute>
-                            <ProjectsPage />
-                        </ProtectedRoute>
-                    }
-                />
-                <Route
-                    path="/feedback"
-                    element={
-                        <ProtectedRoute>
-                            <FeedbackPage />
-                        </ProtectedRoute>
-                    }
-                />
-                <Route
-                    path="/ai-assistant"
-                    element={
-                        <ProtectedRoute>
-                            <AiAssistantPage />
-                        </ProtectedRoute>
-                    }
-                />
-                import ProjectsMapPage from './pages/ProjectsMapPage';
-
-                // Inside your Router / Routes definition:
-                <Route path="/map" element={<ProjectsMapPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-            <Footer />
-        </BrowserRouter>
+        <LanguageProvider>
+            <BrowserRouter>
+                <Navbar />
+                <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                    <Route
+                        path="/schemes"
+                        element={
+                            <ProtectedRoute>
+                                <SchemesPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/projects"
+                        element={
+                            <ProtectedRoute>
+                                <ProjectsPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/feedback"
+                        element={
+                            <ProtectedRoute>
+                                <FeedbackPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/ai-assistant"
+                        element={
+                            <ProtectedRoute>
+                                <AiAssistantPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route path="/map" element={<ProjectsMapPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+                <Footer />
+            </BrowserRouter>
+        </LanguageProvider>
     );
 }

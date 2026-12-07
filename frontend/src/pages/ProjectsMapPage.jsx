@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import api from '../api/client';
 import { getStoredUser } from '../api/auth';
+import { useLanguage } from '../context/LanguageContext';
 import {
     BENGALURU_CENTER,
     BENGALURU_BOUNDS,
@@ -18,6 +19,137 @@ L.Icon.Default.mergeOptions({
     iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
+
+const COPY = {
+    en: {
+        dbBadge: (count) => `Database Projects (${count})`,
+        title: 'Bengaluru Projects Map & Insights',
+        subtitle: 'Visualize database projects on the Bengaluru map with category symbols, inspect AI insights, submit feedback, and file complaints.',
+        centerMap: 'Center Bengaluru Map',
+        refreshDb: 'Refresh DB',
+        legendTitle: 'Symbols Legend:',
+        legendConstruction: '🏗️ Construction / Infra',
+        legendRoad: '🛣️ Road / Flyover',
+        legendTransit: '🚇 Transit / Metro',
+        legendWater: '💧 Water / SWD',
+        legendPark: '🌳 Park / Environment',
+        allProjects: 'All Projects',
+        searchPlaceholder: 'Search project, area, or agency...',
+        loadingDb: 'Loading projects from database...',
+        noDbProjects: 'No projects found in your database table. Check GET /projects or your DataSeeder.',
+        mappedVia: (label) => `Mapped via: ${label}`,
+        fileComplaintBtn: '⚠️ File Complaint',
+        progressLabel: (pct) => `Progress: ${pct}%`,
+        startLabel: (val) => `Start: ${val || '—'}`,
+        targetLabel: (val) => `Target: ${val || '—'}`,
+        aiInsightsHeading: '🤖 AI Project Insights',
+        analyzingData: 'Analyzing project data...',
+        directFeedbackHeading: '💬 Give Direct Feedback on this Project',
+        feedbackRecorded: 'Feedback recorded!',
+        ratingLabel: 'Rating:',
+        feedbackPlaceholder: 'Share your progress feedback, site observations, or impact notes...',
+        submitFeedback: 'Submit Feedback',
+        recentFeedback: 'Recent Feedback:',
+        fileComplaintFormTitle: (title) => `File Complaint — ${title}`,
+        complaintSaved: 'Complaint recorded in database.',
+        complaintError: 'Could not post complaint to backend.',
+        catDelay: 'Work Delay',
+        catTraffic: 'Traffic / Diversion Issue',
+        catHazard: 'Safety / Site Hazard',
+        catQuality: 'Work Quality / Drainage Issue',
+        complaintSummaryPlaceholder: 'Complaint summary title',
+        complaintDescPlaceholder: 'Describe the issue observed at this work site...',
+        submitting: 'Submitting...',
+        submitComplaint: 'Submit Complaint',
+        linkedComplaints: (count) => `Linked Complaints (${count})`,
+        noLinkedComplaints: 'No complaints match this project or area yet.',
+        complaintFallback: 'Complaint',
+        dbProjectsSection: (count) => `Database Projects (${count})`,
+        completeSuffix: 'Complete',
+        defaultAgency: 'BBMP',
+        defaultCategory: 'Infrastructure',
+        defaultStatus: 'In Progress',
+        defaultArea: 'Bengaluru',
+        defaultCitizen: 'Citizen',
+        projectFallbackTitle: (idx) => `Project #${idx + 1}`,
+        insightDelayed: (status, progress, area) =>
+            `Status flagged as "${status}" at ${progress}% progress. Priority execution review recommended for ${area || 'Bengaluru'}.`,
+        insightNearDone: (progress) =>
+            `At ${progress}% progress, this project is in its final phase and approaching commissioning.`,
+        insightActive: (progress, agency) =>
+            `Execution is progressing at ${progress}% under ${agency || 'BBMP'}.`,
+        insightBudget: (budget, category, area) =>
+            `Total capital allocation is ₹${budget.toLocaleString()} Cr for ${category || 'Infrastructure'} in ${area || 'Bengaluru'}.`,
+        insightComplaints: (count) =>
+            `${count} citizen complaint(s) recorded in database match this project or area.`,
+        insightNoComplaints: (title, area) =>
+            `No citizen complaints currently logged for ${title} or ${area || 'this ward'}.`,
+    },
+    kn: {
+        dbBadge: (count) => `ಡೇಟಾಬೇಸ್ ಕಾಮಗಾರಿಗಳು (${count})`,
+        title: 'ಬೆಂಗಳೂರು ಕಾಮಗಾರಿಗಳ ನಕ್ಷೆ ಮತ್ತು ಒಳನೋಟಗಳು',
+        subtitle: 'ವರ್ಗದ ಚಿಹ್ನೆಗಳೊಂದಿಗೆ ಬೆಂಗಳೂರು ನಕ್ಷೆಯಲ್ಲಿ ಕಾಮಗಾರಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ, AI ಒಳನೋಟ ಪರಿಶೀಲಿಸಿ, ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿ ಮತ್ತು ದೂರು ಸಲ್ಲಿಸಿ.',
+        centerMap: 'ಬೆಂಗಳೂರು ನಕ್ಷೆಯನ್ನು ಕೇಂದ್ರೀಕರಿಸಿ',
+        refreshDb: 'ಡೇಟಾಬೇಸ್ ರಿಫ್ರೆಶ್ ಮಾಡಿ',
+        legendTitle: 'ಚಿಹ್ನೆಗಳ ವಿವರ:',
+        legendConstruction: '🏗️ ನಿರ್ಮಾಣ / ಮೂಲಸೌಕರ್ಯ',
+        legendRoad: '🛣️ ರಸ್ತೆ / ಮೇಲ್ಸೇತುವೆ',
+        legendTransit: '🚇 ಸಾರಿಗೆ / ಮೆಟ್ರೋ',
+        legendWater: '💧 ನೀರು / ರಾಜಕಾಲುವೆ',
+        legendPark: '🌳 ಉದ್ಯಾನ / ಪರಿಸರ',
+        allProjects: 'ಎಲ್ಲಾ ಕಾಮಗಾರಿಗಳು',
+        searchPlaceholder: 'ಕಾಮಗಾರಿ, ಪ್ರದೇಶ ಅಥವಾ ಸಂಸ್ಥೆಯನ್ನು ಹುಡುಕಿ...',
+        loadingDb: 'ಡೇಟಾಬೇಸ್‌ನಿಂದ ಕಾಮಗಾರಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...',
+        noDbProjects: 'ನಿಮ್ಮ ಡೇಟಾಬೇಸ್ ಟೇಬಲ್‌ನಲ್ಲಿ ಕಾಮಗಾರಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ. GET /projects ಅಥವಾ DataSeeder ಪರಿಶೀಲಿಸಿ.',
+        mappedVia: (label) => `ಗುರುತಿಸಲಾದ ಸ್ಥಳ: ${label}`,
+        fileComplaintBtn: '⚠️ ದೂರು ಸಲ್ಲಿಸಿ',
+        progressLabel: (pct) => `ಪ್ರಗತಿ: ${pct}%`,
+        startLabel: (val) => `ಆರಂಭ: ${val || '—'}`,
+        targetLabel: (val) => `ಗುರಿ: ${val || '—'}`,
+        aiInsightsHeading: '🤖 AI ಕಾಮಗಾರಿ ಒಳನೋಟಗಳು',
+        analyzingData: 'ಕಾಮಗಾರಿ ಮಾಹಿತಿಯನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...',
+        directFeedbackHeading: '💬 ಈ ಕಾಮಗಾರಿಯ ಕುರಿತು ನೇರ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿ',
+        feedbackRecorded: 'ಪ್ರತಿಕ್ರಿಯೆ ದಾಖಲಾಗಿದೆ!',
+        ratingLabel: 'ರೇಟಿಂಗ್:',
+        feedbackPlaceholder: 'ಕಾಮಗಾರಿ ಪ್ರಗತಿ, ಸ್ಥಳದ ಗಮನಿಕೆ ಅಥವಾ ಪರಿಣಾಮದ ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ...',
+        submitFeedback: 'ಪ್ರತಿಕ್ರಿಯೆ ಸಲ್ಲಿಸಿ',
+        recentFeedback: 'ಇತ್ತೀಚಿನ ಪ್ರತಿಕ್ರಿಯೆಗಳು:',
+        fileComplaintFormTitle: (title) => `ದೂರು ಸಲ್ಲಿಸಿ — ${title}`,
+        complaintSaved: 'ದೂರು ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ದಾಖಲಾಗಿದೆ.',
+        complaintError: 'ದೂರನ್ನು ಬ್ಯಾಕೆಂಡ್‌ಗೆ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+        catDelay: 'ಕಾಮಗಾರಿ ವಿಳಂಬ',
+        catTraffic: 'ಸಂಚಾರ / ಬದಲಿ ಮಾರ್ಗ ಸಮಸ್ಯೆ',
+        catHazard: 'ಸುರಕ್ಷತೆ / ಸ್ಥಳದ ಅಪಾಯ',
+        catQuality: 'ಕಾಮಗಾರಿ ಗುಣಮಟ್ಟ / ಒಳಚರಂಡಿ ಸಮಸ್ಯೆ',
+        complaintSummaryPlaceholder: 'ದೂರಿನ ಸಾರಾಂಶ ಶೀರ್ಷಿಕೆ',
+        complaintDescPlaceholder: 'ಈ ಕಾಮಗಾರಿ ಸ್ಥಳದಲ್ಲಿ ಕಂಡುಬಂದ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ...',
+        submitting: 'ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...',
+        submitComplaint: 'ದೂರು ಸಲ್ಲಿಸಿ',
+        linkedComplaints: (count) => `ಸಂಬಂಧಿತ ದೂರುಗಳು (${count})`,
+        noLinkedComplaints: 'ಈ ಕಾಮಗಾರಿ ಅಥವಾ ಪ್ರದೇಶಕ್ಕೆ ಇನ್ನೂ ಯಾವುದೇ ದೂರುಗಳಿಲ್ಲ.',
+        complaintFallback: 'ದೂರು',
+        dbProjectsSection: (count) => `ಡೇಟಾಬೇಸ್ ಕಾಮಗಾರಿಗಳು (${count})`,
+        completeSuffix: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+        defaultAgency: 'ಬಿಬಿಎಂಪಿ',
+        defaultCategory: 'ಮೂಲಸೌಕರ್ಯ',
+        defaultStatus: 'ಚಾಲ್ತಿಯಲ್ಲಿದೆ',
+        defaultArea: 'ಬೆಂಗಳೂರು',
+        defaultCitizen: 'ನಾಗರಿಕ',
+        projectFallbackTitle: (idx) => `ಕಾಮಗಾರಿ #${idx + 1}`,
+        insightDelayed: (status, progress, area) =>
+            `ಸ್ಥಿತಿಯನ್ನು "${status}" ಎಂದು ${progress}% ಪ್ರಗತಿಯಲ್ಲಿ ಗುರುತಿಸಲಾಗಿದೆ. ${area || 'ಬೆಂಗಳೂರು'} ಕಾಮಗಾರಿಗೆ ಆದ್ಯತೆಯ ಪರಿಶೀಲನೆ ಅಗತ್ಯ.`,
+        insightNearDone: (progress) =>
+            `${progress}% ಪ್ರಗತಿಯೊಂದಿಗೆ ಈ ಕಾಮಗಾರಿ ಅಂತಿಮ ಹಂತದಲ್ಲಿದೆ ಮತ್ತು ಪೂರ್ಣಗೊಳ್ಳುವ ಹಂತದಲ್ಲಿದೆ.`,
+        insightActive: (progress, agency) =>
+            `${agency || 'ಬಿಬಿಎಂಪಿ'} ಅಡಿಯಲ್ಲಿ ಕಾಮಗಾರಿ ${progress}% ಪ್ರಗತಿಯಲ್ಲಿದೆ.`,
+        insightBudget: (budget, category, area) =>
+            `${area || 'ಬೆಂಗಳೂರು'} ನಲ್ಲಿ ${category || 'ಮೂಲಸೌಕರ್ಯ'} ಕಾಮಗಾರಿಗೆ ಒಟ್ಟು ಬಂಡವಾಳ ಹಂಚಿಕೆ ₹${budget.toLocaleString()} ಕೋಟಿ.`,
+        insightComplaints: (count) =>
+            `ಈ ಕಾಮಗಾರಿ ಅಥವಾ ಪ್ರದೇಶಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುವ ${count} ನಾಗರಿಕ ದೂರು(ಗಳು) ದಾಖಲಾಗಿವೆ.`,
+        insightNoComplaints: (title, area) =>
+            `${title} ಅಥವಾ ${area || 'ಈ ವಾರ್ಡ್'} ಕುರಿತು ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ನಾಗರಿಕ ದೂರುಗಳು ದಾಖಲಾಗಿಲ್ಲ.`,
+    },
+};
 
 const createSymbolDivIcon = (symbol, color, isSelected) => {
     const size = isSelected ? 34 : 26;
@@ -67,7 +199,7 @@ function MapFocusController({ center }) {
     return null;
 }
 
-function ProjectMarker({ project, isSelected, onSelect }) {
+function ProjectMarker({ project, isSelected, onSelect, completeSuffix, defaultArea }) {
     const coords = project.coords;
     const meta = project.symbolMeta || getProjectSymbolMeta(project);
 
@@ -95,7 +227,7 @@ function ProjectMarker({ project, isSelected, onSelect }) {
                     </div>
                     <strong style={{ fontSize: 13, display: 'block', marginTop: 2 }}>{project.title}</strong>
                     <div style={{ fontSize: 12, color: '#555', marginTop: 2 }}>
-                        📍 {project.area || 'Bengaluru'} · {project.progressPercentage ?? 0}% Complete
+                        📍 {project.area || defaultArea} · {project.progressPercentage ?? 0}% {completeSuffix}
                     </div>
                     <div style={{ fontSize: 11, color: '#888', marginTop: 4 }}>
                         {project.matchedLabel}
@@ -106,7 +238,7 @@ function ProjectMarker({ project, isSelected, onSelect }) {
     );
 }
 
-function generateProjectInsights(project, relatedComplaints) {
+function generateProjectInsights(project, relatedComplaints, t) {
     if (!project) return [];
 
     const progress = Number(project.progressPercentage) || 0;
@@ -115,23 +247,15 @@ function generateProjectInsights(project, relatedComplaints) {
     const insights = [];
 
     if (statusLower.includes('delay') || statusLower.includes('hold') || statusLower.includes('stall')) {
-        insights.push(
-            `Status flagged as "${project.status}" at ${progress}% progress. Priority execution review recommended for ${project.area || 'Bengaluru'}.`
-        );
+        insights.push(t.insightDelayed(project.status, progress, project.area));
     } else if (progress >= 85) {
-        insights.push(
-            `At ${progress}% progress, this project is in its final phase and approaching commissioning.`
-        );
+        insights.push(t.insightNearDone(progress));
     } else {
-        insights.push(
-            `Execution is progressing at ${progress}% under ${project.agency || 'BBMP'}.`
-        );
+        insights.push(t.insightActive(progress, project.agency));
     }
 
     if (budget > 0) {
-        insights.push(
-            `Total capital allocation is ₹${budget.toLocaleString()} Cr for ${project.category || 'Infrastructure'} in ${project.area || 'Bengaluru'}.`
-        );
+        insights.push(t.insightBudget(budget, project.category, project.area));
     }
 
     if (project.impactAnalysis) {
@@ -139,13 +263,9 @@ function generateProjectInsights(project, relatedComplaints) {
     }
 
     if (relatedComplaints.length > 0) {
-        insights.push(
-            `${relatedComplaints.length} citizen complaint(s) recorded in database match this project or area.`
-        );
+        insights.push(t.insightComplaints(relatedComplaints.length));
     } else {
-        insights.push(
-            `No citizen complaints currently logged for ${project.title} or ${project.area || 'this ward'}.`
-        );
+        insights.push(t.insightNoComplaints(project.title, project.area));
     }
 
     return insights;
@@ -153,6 +273,8 @@ function generateProjectInsights(project, relatedComplaints) {
 
 export default function ProjectsPage() {
     const user = getStoredUser();
+    const { lang } = useLanguage();
+    const t = COPY[lang] || COPY.en;
 
     const [projects, setProjects] = useState([]);
     const [complaints, setComplaints] = useState([]);
@@ -184,12 +306,12 @@ export default function ProjectsPage() {
         const baseProject = {
             ...raw,
             id: raw?.id ?? raw?.projectId ?? `db-${index}`,
-            title: raw?.title ?? raw?.name ?? `Project #${index + 1}`,
+            title: raw?.title ?? raw?.name ?? t.projectFallbackTitle(index),
             description: raw?.description ?? raw?.summary ?? '',
-            agency: raw?.agency ?? raw?.department ?? raw?.implementingAgency ?? 'BBMP',
-            category: raw?.category ?? raw?.sector ?? 'Infrastructure',
-            status: raw?.status ?? 'In Progress',
-            area: raw?.area ?? raw?.location ?? raw?.ward ?? 'Bengaluru',
+            agency: raw?.agency ?? raw?.department ?? raw?.implementingAgency ?? t.defaultAgency,
+            category: raw?.category ?? raw?.sector ?? t.defaultCategory,
+            status: raw?.status ?? t.defaultStatus,
+            area: raw?.area ?? raw?.location ?? raw?.ward ?? t.defaultArea,
             pincode: raw?.pincode ?? '',
             budgetInCrores: Number(budgetVal) || 0,
             progressPercentage: Math.min(100, Math.max(0, Number(progressVal) || 0)),
@@ -207,7 +329,7 @@ export default function ProjectsPage() {
             matchedLabel: resolved.matchedLabel,
             symbolMeta,
         };
-    }, []);
+    }, [t]);
 
     const focusOnProject = useCallback((project) => {
         setSelectedProject(project);
@@ -221,9 +343,9 @@ export default function ProjectsPage() {
     const loadData = useCallback(async () => {
         setLoading(true);
         try {
-            const [projectsRes, complaintsRes] = await Promise.allSettled([
+            const [projectsRes, feedbackRes] = await Promise.allSettled([
                 api.get('/projects'),
-                api.get('/complaints'),
+                api.get('/feedback/admin/all'),
             ]);
 
             if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value.data)) {
@@ -240,8 +362,11 @@ export default function ProjectsPage() {
                 setSelectedProject(null);
             }
 
-            if (complaintsRes.status === 'fulfilled' && Array.isArray(complaintsRes.value.data)) {
-                setComplaints(complaintsRes.value.data);
+            if (feedbackRes.status === 'fulfilled' && Array.isArray(feedbackRes.value.data)) {
+                const complaintItems = feedbackRes.value.data.filter(
+                    (item) => String(item?.type || '').toUpperCase() === 'COMPLAINT'
+                );
+                setComplaints(complaintItems);
             } else {
                 setComplaints([]);
             }
@@ -279,11 +404,15 @@ export default function ProjectsPage() {
     const getRelatedComplaints = useCallback(
         (project) => {
             if (!project) return [];
+            const projectIdStr = String(project.id ?? '');
             const titleLower = (project.title || '').toLowerCase();
             const areaLower = (project.area || '').toLowerCase();
 
             return complaints.filter((c) => {
-                const hay = `${c.title || ''} ${c.description || ''} ${c.location || ''} ${c.department || ''}`.toLowerCase();
+                if (projectIdStr && String(c.relatedId ?? '') === projectIdStr) {
+                    return true;
+                }
+                const hay = `${c.relatedName || ''} ${c.complaintCategory || ''} ${c.description || ''}`.toLowerCase();
                 if (titleLower && hay.includes(titleLower)) return true;
                 if (areaLower && hay.includes(areaLower)) return true;
                 return false;
@@ -305,7 +434,7 @@ export default function ProjectsPage() {
 
         let cancelled = false;
         setLoadingInsights(true);
-        setAiInsights(generateProjectInsights(selectedProject, selectedRelatedComplaints));
+        setAiInsights(generateProjectInsights(selectedProject, selectedRelatedComplaints, t));
 
         api.get(`/projects/${selectedProject.id}/insights`)
             .then((res) => {
@@ -323,7 +452,7 @@ export default function ProjectsPage() {
         return () => {
             cancelled = true;
         };
-    }, [selectedProject, selectedRelatedComplaints]);
+    }, [selectedProject, selectedRelatedComplaints, t]);
 
     const currentProjectFeedback = selectedProject
         ? feedbackByProject[String(selectedProject.id)] || []
@@ -335,19 +464,25 @@ export default function ProjectsPage() {
 
         const entry = {
             id: Date.now(),
-            author: user?.fullName || 'Citizen',
+            author: user?.fullName || t.defaultCitizen,
             rating: feedbackRating,
             comment: feedbackComment.trim(),
             createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
 
         try {
-            await api.post(`/projects/${selectedProject.id}/feedback`, {
-                rating: entry.rating,
-                comment: entry.comment,
+            await api.post('/feedback', {
+                userId: user?.userId ?? null,
+                type: 'PROJECT',
+                relatedId: String(selectedProject.id),
+                relatedName: selectedProject.title,
+                complaintCategory: `Rating: ${entry.rating}/5`,
+                description: entry.comment,
+                schemeReceived: false,
+                amountReceived: null,
             });
         } catch {
-            // Keep UI instant if optional feedback endpoint is absent
+            // Keep UI instant if backend feedback post fails
         }
 
         const key = String(selectedProject.id);
@@ -367,28 +502,31 @@ export default function ProjectsPage() {
         setSubmittingComplaint(true);
         setComplaintStatus({ type: '', text: '' });
 
+        const heading = complaintTitle.trim() ? `${complaintTitle.trim()}\n` : '';
         const payload = {
-            title: complaintTitle.trim() || `${selectedProject.title} (${complaintCategory})`,
-            description: `Project: ${selectedProject.title} | Area: ${selectedProject.area} | Agency: ${selectedProject.agency}\n\n${complaintDescription.trim()}`,
-            category: complaintCategory,
-            department: selectedProject.agency,
-            location: selectedProject.area,
-            pincode: selectedProject.pincode ? Number(selectedProject.pincode) : undefined,
+            userId: user?.userId ?? null,
+            type: 'COMPLAINT',
+            relatedId: String(selectedProject.id),
+            relatedName: selectedProject.title,
+            complaintCategory,
+            description: `${heading}Project: ${selectedProject.title} | Area: ${selectedProject.area} | Agency: ${selectedProject.agency}\n\n${complaintDescription.trim()}`,
+            schemeReceived: false,
+            amountReceived: null,
         };
 
         try {
-            const res = await api.post('/complaints', payload);
+            const res = await api.post('/feedback', payload);
             const created = res?.data || {
                 id: Date.now(),
                 ...payload,
-                status: 'OPEN',
-                createdAt: new Date().toISOString(),
+                status: 'PENDING',
             };
             setComplaints((prev) => [created, ...prev]);
+            setComplaintTitle('');
             setComplaintDescription('');
-            setComplaintStatus({ type: 'success', text: 'Complaint recorded in database.' });
+            setComplaintStatus({ type: 'success', text: t.complaintSaved });
         } catch {
-            setComplaintStatus({ type: 'error', text: 'Could not post complaint to backend.' });
+            setComplaintStatus({ type: 'error', text: t.complaintError });
         } finally {
             setSubmittingComplaint(false);
         }
@@ -410,11 +548,11 @@ export default function ProjectsPage() {
             >
                 <div>
                     <span className="badge" style={{ marginBottom: 8 }}>
-                        Database Projects ({projects.length})
+                        {t.dbBadge(projects.length)}
                     </span>
-                    <h2 className="page-title">Bengaluru Projects Map &amp; Insights</h2>
+                    <h2 className="page-title">{t.title}</h2>
                     <p className="page-subtitle">
-                        Visualize database projects on the Bengaluru map with category symbols, inspect AI insights, submit feedback, and file complaints.
+                        {t.subtitle}
                     </p>
                 </div>
 
@@ -424,14 +562,14 @@ export default function ProjectsPage() {
                         className="btn btn-secondary"
                         onClick={() => setMapCenter([BENGALURU_CENTER[0], BENGALURU_CENTER[1]])}
                     >
-                        Center Bengaluru Map
+                        {t.centerMap}
                     </button>
                     <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => void loadData()}
                     >
-                        Refresh DB
+                        {t.refreshDb}
                     </button>
                 </div>
             </div>
@@ -448,12 +586,12 @@ export default function ProjectsPage() {
                     fontSize: 13,
                 }}
             >
-                <strong>Symbols Legend:</strong>
-                <span>🏗️ Construction / Infra</span>
-                <span>🛣️ Road / Flyover</span>
-                <span>🚇 Transit / Metro</span>
-                <span>💧 Water / SWD</span>
-                <span>🌳 Park / Environment</span>
+                <strong>{t.legendTitle}</strong>
+                <span>{t.legendConstruction}</span>
+                <span>{t.legendRoad}</span>
+                <span>{t.legendTransit}</span>
+                <span>{t.legendWater}</span>
+                <span>{t.legendPark}</span>
             </div>
 
             <div
@@ -476,7 +614,7 @@ export default function ProjectsPage() {
                             style={{ padding: '6px 12px', fontSize: 14 }}
                             onClick={() => setSelectedCategory(cat)}
                         >
-                            {cat === 'All' ? 'All Projects' : cat}
+                            {cat === 'All' ? t.allProjects : cat}
                         </button>
                     ))}
                 </div>
@@ -486,18 +624,18 @@ export default function ProjectsPage() {
                     className="input"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search project, area, or agency..."
+                    placeholder={t.searchPlaceholder}
                     style={{ width: 250 }}
                 />
             </div>
 
             {loading ? (
                 <div className="card" style={{ padding: 24 }}>
-                    Loading projects from database...
+                    {t.loadingDb}
                 </div>
             ) : projects.length === 0 ? (
                 <div className="card" style={{ padding: 24 }}>
-                    No projects found in your database table. Check <code>GET /projects</code> or your <code>DataSeeder</code>.
+                    {t.noDbProjects}
                 </div>
             ) : (
                 <>
@@ -531,6 +669,8 @@ export default function ProjectsPage() {
                                         project={project}
                                         isSelected={String(selectedProject?.id) === String(project.id)}
                                         onSelect={focusOnProject}
+                                        completeSuffix={t.completeSuffix}
+                                        defaultArea={t.defaultArea}
                                     />
                                 ))}
                             </MapContainer>
@@ -561,7 +701,7 @@ export default function ProjectsPage() {
                                                 📍 {selectedProject.area} · {selectedProject.agency} · ₹{Number(selectedProject.budgetInCrores || 0).toLocaleString()} Cr
                                             </p>
                                             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-                                                Mapped via: {selectedProject.matchedLabel}
+                                                {t.mappedVia(selectedProject.matchedLabel)}
                                             </span>
                                         </div>
 
@@ -574,7 +714,7 @@ export default function ProjectsPage() {
                                                 setComplaintOpen(true);
                                             }}
                                         >
-                                            ⚠️ File Complaint
+                                            {t.fileComplaintBtn}
                                         </button>
                                     </div>
 
@@ -586,12 +726,12 @@ export default function ProjectsPage() {
 
                                     <div style={{ padding: 12, borderRadius: 'var(--radius-sm)', background: 'var(--bg-subtle)' }}>
                                         <strong style={{ fontSize: 14, display: 'block', marginBottom: 6 }}>
-                                            Progress: {selectedProgress}%
+                                            {t.progressLabel(selectedProgress)}
                                         </strong>
                                         {(selectedProject.startDate || selectedProject.targetCompletionDate) && (
                                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>
-                                                <span>Start: {selectedProject.startDate || '—'}</span>
-                                                <span>Target: {selectedProject.targetCompletionDate || '—'}</span>
+                                                <span>{t.startLabel(selectedProject.startDate)}</span>
+                                                <span>{t.targetLabel(selectedProject.targetCompletionDate)}</span>
                                             </div>
                                         )}
                                         <div style={{ width: '100%', height: 8, background: 'var(--border-card)', borderRadius: 4, overflow: 'hidden' }}>
@@ -601,11 +741,11 @@ export default function ProjectsPage() {
 
                                     <div style={{ padding: 12, borderRadius: 'var(--radius-sm)', background: 'var(--bg-subtle)' }}>
                                         <strong style={{ fontSize: 14, display: 'block', marginBottom: 6 }}>
-                                            🤖 AI Project Insights
+                                            {t.aiInsightsHeading}
                                         </strong>
                                         {loadingInsights ? (
                                             <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-                                                Analyzing project data...
+                                                {t.analyzingData}
                                             </div>
                                         ) : (
                                             aiInsights.map((insight, idx) => (
@@ -618,18 +758,18 @@ export default function ProjectsPage() {
 
                                     <div style={{ paddingTop: 10, borderTop: '1px solid var(--border-card)' }}>
                                         <h4 style={{ margin: '0 0 8px', fontSize: 15 }}>
-                                            💬 Give Direct Feedback on this Project
+                                            {t.directFeedbackHeading}
                                         </h4>
 
                                         {feedbackSuccess && (
                                             <div style={{ padding: '6px 10px', marginBottom: 8, borderRadius: 'var(--radius-sm)', background: 'rgba(46, 204, 113, 0.14)', fontSize: 13 }}>
-                                                Feedback recorded!
+                                                {t.feedbackRecorded}
                                             </div>
                                         )}
 
                                         <form onSubmit={handleFeedbackSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
-                                                <span>Rating:</span>
+                                                <span>{t.ratingLabel}</span>
                                                 <select
                                                     className="input"
                                                     style={{ width: 90, padding: '4px 8px' }}
@@ -647,7 +787,7 @@ export default function ProjectsPage() {
                                             <textarea
                                                 className="input"
                                                 rows={2}
-                                                placeholder="Share your progress feedback, site observations, or impact notes..."
+                                                placeholder={t.feedbackPlaceholder}
                                                 value={feedbackComment}
                                                 onChange={(e) => setFeedbackComment(e.target.value)}
                                                 style={{ fontSize: 13, resize: 'none' }}
@@ -659,13 +799,13 @@ export default function ProjectsPage() {
                                                 disabled={!feedbackComment.trim()}
                                                 style={{ alignSelf: 'flex-end', fontSize: 13 }}
                                             >
-                                                Submit Feedback
+                                                {t.submitFeedback}
                                             </button>
                                         </form>
 
                                         {currentProjectFeedback.length > 0 && (
                                             <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                                                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Recent Feedback:</span>
+                                                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t.recentFeedback}</span>
                                                 {currentProjectFeedback.map((item) => (
                                                     <div key={item.id} style={{ padding: 8, borderRadius: 4, background: 'var(--bg-subtle)', fontSize: 12 }}>
                                                         <strong>{item.author}</strong> ({item.rating}/5) · <span style={{ color: 'var(--text-muted)' }}>{item.createdAt}</span>
@@ -690,7 +830,7 @@ export default function ProjectsPage() {
                                             }}
                                         >
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                <strong style={{ fontSize: 14 }}>File Complaint — {selectedProject.title}</strong>
+                                                <strong style={{ fontSize: 14 }}>{t.fileComplaintFormTitle(selectedProject.title)}</strong>
                                                 <button
                                                     type="button"
                                                     className="btn btn-ghost"
@@ -712,10 +852,10 @@ export default function ProjectsPage() {
                                                 value={complaintCategory}
                                                 onChange={(e) => setComplaintCategory(e.target.value)}
                                             >
-                                                <option value="Delay Report">Work Delay</option>
-                                                <option value="Traffic Congestion">Traffic / Diversion Issue</option>
-                                                <option value="Site Hazard">Safety / Site Hazard</option>
-                                                <option value="Quality Issue">Work Quality / Drainage Issue</option>
+                                                <option value="Delay Report">{t.catDelay}</option>
+                                                <option value="Traffic Congestion">{t.catTraffic}</option>
+                                                <option value="Site Hazard">{t.catHazard}</option>
+                                                <option value="Quality Issue">{t.catQuality}</option>
                                             </select>
 
                                             <input
@@ -723,7 +863,7 @@ export default function ProjectsPage() {
                                                 className="input"
                                                 value={complaintTitle}
                                                 onChange={(e) => setComplaintTitle(e.target.value)}
-                                                placeholder="Complaint summary title"
+                                                placeholder={t.complaintSummaryPlaceholder}
                                             />
 
                                             <textarea
@@ -731,7 +871,7 @@ export default function ProjectsPage() {
                                                 rows={3}
                                                 value={complaintDescription}
                                                 onChange={(e) => setComplaintDescription(e.target.value)}
-                                                placeholder="Describe the issue observed at this work site..."
+                                                placeholder={t.complaintDescPlaceholder}
                                                 required
                                                 style={{ resize: 'vertical' }}
                                             />
@@ -742,28 +882,30 @@ export default function ProjectsPage() {
                                                 disabled={submittingComplaint || !complaintDescription.trim()}
                                                 style={{ alignSelf: 'flex-end' }}
                                             >
-                                                {submittingComplaint ? 'Submitting...' : 'Submit Complaint'}
+                                                {submittingComplaint ? t.submitting : t.submitComplaint}
                                             </button>
                                         </form>
                                     )}
 
                                     <div>
                                         <h4 style={{ margin: '0 0 8px', fontSize: 15 }}>
-                                            Linked Complaints ({selectedRelatedComplaints.length})
+                                            {t.linkedComplaints(selectedRelatedComplaints.length)}
                                         </h4>
                                         {selectedRelatedComplaints.length === 0 ? (
                                             <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>
-                                                No complaints match this project or area yet.
+                                                {t.noLinkedComplaints}
                                             </p>
                                         ) : (
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                                 {selectedRelatedComplaints.map((c, idx) => (
                                                     <div key={c.id ?? idx} style={{ padding: 8, borderRadius: 4, background: 'var(--bg-subtle)', fontSize: 12 }}>
-                                                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                                            <strong>{c.title || 'Complaint'}</strong>
-                                                            <span className="badge">{c.status || 'OPEN'}</span>
+                                                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                                                            <strong>{c.complaintCategory || c.relatedName || t.complaintFallback}</strong>
+                                                            <span className="badge">{c.status || 'PENDING'}</span>
                                                         </div>
-                                                        {c.description && <p style={{ margin: '4px 0 0' }}>{c.description}</p>}
+                                                        {c.description && (
+                                                            <p style={{ margin: '4px 0 0', whiteSpace: 'pre-line' }}>{c.description}</p>
+                                                        )}
                                                     </div>
                                                 ))}
                                             </div>
@@ -776,7 +918,7 @@ export default function ProjectsPage() {
 
                     <section className="card">
                         <h3 style={{ margin: '0 0 12px', fontSize: 17 }}>
-                            Database Projects ({filteredProjects.length})
+                            {t.dbProjectsSection(filteredProjects.length)}
                         </h3>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(240px, 1fr))', gap: 12 }}>
                             {filteredProjects.map((project) => {

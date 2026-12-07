@@ -33,4 +33,7 @@ public class Feedback {
 
     @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(length = 2000)
+    private String imageUrls;
 }

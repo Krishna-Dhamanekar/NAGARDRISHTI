@@ -1,6 +1,86 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../api/client';
 import { getStoredUser } from '../api/auth';
+import { useLanguage } from '../context/LanguageContext';
+
+const COPY = {
+    en: {
+        badge: 'Welfare Directory',
+        title: 'Welfare Schemes',
+        subtitle: 'Explore benefits, eligibility rules, required documents, and direct application links.',
+        allSchemes: 'All Schemes',
+        eligibleForMe: 'Eligible for Me',
+        allCategory: 'All',
+        showingCount: (count) => `Showing ${count} ${count === 1 ? 'scheme' : 'schemes'}`,
+        searchPlaceholder: 'Search schemes by name, benefit, or eligibility...',
+        searchBtn: 'Search',
+        loadingSchemes: 'Loading schemes...',
+        noMatch: 'No schemes match your current filter.',
+        loadError: 'Failed to load schemes.',
+        bplRequired: 'BPL Required',
+        eligibleBadge: 'Eligible',
+        benefitLabel: 'Benefit:',
+        eligibilityCriteria: 'Eligibility Criteria',
+        additionalNotes: 'Additional Eligibility Notes:',
+        documentsNeeded: 'Documents Usually Needed:',
+        hideDetails: 'Hide Details',
+        docsAndDetails: 'Documents & Details',
+        applyNow: 'Apply Now ↗',
+        findPortal: 'Find Application Portal ↗',
+        schemeFallback: (id) => `Scheme #${id}`,
+        maxIncome: (val) => `Annual income ≤ ₹${Number(val).toLocaleString('en-IN')}`,
+        bplHolder: 'BPL card holder',
+        ageRange: (min, max) => `Age ${min ?? 'Any'}–${max ?? 'Any'}`,
+        genderLabel: (g) => `Gender: ${g}`,
+        occupationLabel: (occ) => `Occupation: ${occ}`,
+        categoryLabel: (cat) => `Category: ${cat}`,
+        openGeneral: 'Open general criteria',
+        generalEligibility: 'General eligibility',
+        docAadhaar: 'Aadhaar Card',
+        docAddress: 'Address / Residence Proof',
+        docBpl: 'BPL / Ration Card',
+        docIncome: 'Income Certificate',
+        docCaste: 'Caste Certificate',
+    },
+    kn: {
+        badge: 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳ ಪಟ್ಟಿ',
+        title: 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳು',
+        subtitle: 'ಸೌಲಭ್ಯಗಳು, ಅರ್ಹತಾ ನಿಯಮಗಳು, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಮತ್ತು ನೇರ ಅರ್ಜಿ ಲಿಂಕ್‌ಗಳನ್ನು ನೋಡಿ.',
+        allSchemes: 'ಎಲ್ಲಾ ಯೋಜನೆಗಳು',
+        eligibleForMe: 'ನನಗೆ ಅರ್ಹವಾದವು',
+        allCategory: 'ಎಲ್ಲಾ',
+        showingCount: (count) => `${count} ಯೋಜನೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ`,
+        searchPlaceholder: 'ಯೋಜನೆಯ ಹೆಸರು, ಸೌಲಭ್ಯ ಅಥವಾ ಅರ್ಹತೆಯ ಮೂಲಕ ಹುಡುಕಿ...',
+        searchBtn: 'ಹುಡುಕಿ',
+        loadingSchemes: 'ಯೋಜನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...',
+        noMatch: 'ನಿಮ್ಮ ಆಯ್ಕೆಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಯಾವುದೇ ಯೋಜನೆಗಳಿಲ್ಲ.',
+        loadError: 'ಯೋಜನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+        bplRequired: 'ಬಿಪಿಎಲ್ ಕಾರ್ಡ್ ಅಗತ್ಯ',
+        eligibleBadge: 'ಅರ್ಹರು',
+        benefitLabel: 'ಸೌಲಭ್ಯ:',
+        eligibilityCriteria: 'ಅರ್ಹತಾ ಮಾನದಂಡಗಳು',
+        additionalNotes: 'ಹೆಚ್ಚುವರಿ ಅರ್ಹತಾ ಟಿಪ್ಪಣಿಗಳು:',
+        documentsNeeded: 'ಸಾಮಾನ್ಯವಾಗಿ ಬೇಕಾಗುವ ದಾಖಲೆಗಳು:',
+        hideDetails: 'ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ',
+        docsAndDetails: 'ದಾಖಲೆಗಳು ಮತ್ತು ವಿವರಗಳು',
+        applyNow: 'ಈಗಲೇ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ↗',
+        findPortal: 'ಅರ್ಜಿ ಪೋರ್ಟಲ್ ಹುಡುಕಿ ↗',
+        schemeFallback: (id) => `ಯೋಜನೆ #${id}`,
+        maxIncome: (val) => `ವಾರ್ಷಿಕ ಆದಾಯ ≤ ₹${Number(val).toLocaleString('en-IN')}`,
+        bplHolder: 'ಬಿಪಿಎಲ್ ಕಾರ್ಡ್ ಹೊಂದಿರುವವರು',
+        ageRange: (min, max) => `ವಯಸ್ಸು ${min ?? 'ಯಾವುದಾದರೂ'}–${max ?? 'ಯಾವುದಾದರೂ'}`,
+        genderLabel: (g) => `ಲಿಂಗ: ${g}`,
+        occupationLabel: (occ) => `ವೃತ್ತಿ: ${occ}`,
+        categoryLabel: (cat) => `ವರ್ಗ: ${cat}`,
+        openGeneral: 'ಸಾಮಾನ್ಯ ಅರ್ಹತಾ ನಿಯಮಗಳು',
+        generalEligibility: 'ಸಾಮಾನ್ಯ ಅರ್ಹತೆ',
+        docAadhaar: 'ಆಧಾರ್ ಕಾರ್ಡ್',
+        docAddress: 'ವಿಳಾಸ / ವಾಸಸ್ಥಳ ದೃಢೀಕರಣ',
+        docBpl: 'ಬಿಪಿಎಲ್ / ರೇಷನ್ ಕಾರ್ಡ್',
+        docIncome: 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ',
+        docCaste: 'ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ',
+    },
+};
 
 function getApplyLink(scheme) {
     if (scheme?.applyUrl && /^https?:\/\//i.test(scheme.applyUrl.trim())) {
@@ -13,33 +93,33 @@ function getApplyLink(scheme) {
     };
 }
 
-function getEligibilityReasons(scheme, user) {
+function getEligibilityReasons(scheme, user, t) {
     const reasons = [];
     if (scheme.maxIncome != null) {
-        reasons.push(`Annual income ≤ ₹${Number(scheme.maxIncome).toLocaleString('en-IN')}`);
+        reasons.push(t.maxIncome(scheme.maxIncome));
     }
     if (scheme.requiresBpl) {
-        reasons.push('BPL card holder');
+        reasons.push(t.bplHolder);
     }
     if (scheme.minAge != null || scheme.maxAge != null) {
-        reasons.push(`Age ${scheme.minAge ?? 'Any'}–${scheme.maxAge ?? 'Any'}`);
+        reasons.push(t.ageRange(scheme.minAge, scheme.maxAge));
     }
     if (scheme.gender && !['all', 'any'].includes(scheme.gender.toLowerCase())) {
-        reasons.push(`Gender: ${scheme.gender}`);
+        reasons.push(t.genderLabel(scheme.gender));
     }
     if (scheme.occupation && !['all', 'any'].includes(scheme.occupation.toLowerCase())) {
-        reasons.push(`Occupation: ${scheme.occupation}`);
+        reasons.push(t.occupationLabel(scheme.occupation));
     }
     if (scheme.targetCategory && !['all', 'any'].includes(scheme.targetCategory.toLowerCase())) {
-        reasons.push(`Category: ${scheme.targetCategory}`);
+        reasons.push(t.categoryLabel(scheme.targetCategory));
     }
     if (reasons.length === 0) {
-        reasons.push(user ? 'Open general criteria' : 'General eligibility');
+        reasons.push(user ? t.openGeneral : t.generalEligibility);
     }
     return reasons;
 }
 
-function getDocumentsList(scheme) {
+function getDocumentsList(scheme, t) {
     if (Array.isArray(scheme?.requiredDocuments)) {
         return scheme.requiredDocuments.filter(Boolean);
     }
@@ -49,20 +129,23 @@ function getDocumentsList(scheme) {
             .map((d) => d.trim())
             .filter(Boolean);
     }
-    const docs = ['Aadhaar Card', 'Address / Residence Proof'];
-    if (scheme?.requiresBpl) docs.push('BPL / Ration Card');
-    if (scheme?.maxIncome != null) docs.push('Income Certificate');
+    const docs = [t.docAadhaar, t.docAddress];
+    if (scheme?.requiresBpl) docs.push(t.docBpl);
+    if (scheme?.maxIncome != null) docs.push(t.docIncome);
     if (scheme?.targetCategory && !['all', 'any'].includes(scheme.targetCategory.toLowerCase())) {
-        docs.push('Caste Certificate');
+        docs.push(t.docCaste);
     }
     return docs;
 }
 
 export default function SchemesPage() {
     const user = getStoredUser();
+    const { lang } = useLanguage();
+    const t = COPY[lang] || COPY.en;
+
     const [schemes, setSchemes] = useState([]);
     const [query, setQuery] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('All');
+    const [selectedCategory, setSelectedCategory] = useState('ALL');
     const [mode, setMode] = useState('all');
     const [expandedId, setExpandedId] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -82,7 +165,7 @@ export default function SchemesPage() {
             }
             setSchemes(Array.isArray(res.data) ? res.data : []);
         } catch (err) {
-            setError(err.response?.data?.message || err.response?.data || 'Failed to load schemes.');
+            setError(err.response?.data?.message || err.response?.data || t.loadError);
         } finally {
             setLoading(false);
         }
@@ -101,11 +184,11 @@ export default function SchemesPage() {
                 set.add(s.category.trim());
             }
         });
-        return ['All', ...Array.from(set)];
+        return ['ALL', ...Array.from(set)];
     }, [schemes]);
 
     const visibleSchemes = useMemo(() => {
-        if (selectedCategory === 'All') return schemes;
+        if (selectedCategory === 'ALL') return schemes;
         return schemes.filter((s) => {
             if (Array.isArray(s.category)) {
                 return s.category.some((c) => c?.toLowerCase() === selectedCategory.toLowerCase());
@@ -121,7 +204,7 @@ export default function SchemesPage() {
 
     const handleModeChange = (nextMode) => {
         setMode(nextMode);
-        setSelectedCategory('All');
+        setSelectedCategory('ALL');
         setQuery('');
         fetchSchemes(nextMode, '');
     };
@@ -129,11 +212,9 @@ export default function SchemesPage() {
     return (
         <main className="page-shell">
             <div className="page-header">
-                <span className="badge" style={{ marginBottom: '8px' }}>Welfare Directory</span>
-                <h2 className="page-title">Welfare Schemes</h2>
-                <p className="page-subtitle">
-                    Explore benefits, eligibility rules, required documents, and direct application links.
-                </p>
+                <span className="badge" style={{ marginBottom: '8px' }}>{t.badge}</span>
+                <h2 className="page-title">{t.title}</h2>
+                <p className="page-subtitle">{t.subtitle}</p>
             </div>
 
             <div className="card" style={{ marginBottom: '20px' }}>
@@ -143,7 +224,7 @@ export default function SchemesPage() {
                         className={`btn ${mode === 'all' && !query ? 'btn-primary' : 'btn-secondary'}`}
                         onClick={() => handleModeChange('all')}
                     >
-                        All Schemes
+                        {t.allSchemes}
                     </button>
                     {user?.userId && (
                         <button
@@ -151,11 +232,11 @@ export default function SchemesPage() {
                             className={`btn ${mode === 'eligible' && !query ? 'btn-primary' : 'btn-secondary'}`}
                             onClick={() => handleModeChange('eligible')}
                         >
-                            Eligible for Me
+                            {t.eligibleForMe}
                         </button>
                     )}
                     <span className="badge" style={{ marginLeft: 'auto' }}>
-                        Showing {visibleSchemes.length} {visibleSchemes.length === 1 ? 'scheme' : 'schemes'}
+                        {t.showingCount(visibleSchemes.length)}
                     </span>
                 </div>
 
@@ -169,7 +250,7 @@ export default function SchemesPage() {
                                 style={{ padding: '4px 10px', fontSize: '12px' }}
                                 onClick={() => setSelectedCategory(cat)}
                             >
-                                {cat}
+                                {cat === 'ALL' ? t.allCategory : cat}
                             </button>
                         ))}
                     </div>
@@ -179,26 +260,26 @@ export default function SchemesPage() {
                     <input
                         type="text"
                         className="input"
-                        placeholder="Search schemes by name, benefit, or eligibility..."
+                        placeholder={t.searchPlaceholder}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                     />
-                    <button type="submit" className="btn btn-primary">Search</button>
+                    <button type="submit" className="btn btn-primary">{t.searchBtn}</button>
                 </form>
             </div>
 
             {error && <div className="alert-error">{String(error)}</div>}
 
             {loading ? (
-                <div className="card">Loading schemes...</div>
+                <div className="card">{t.loadingSchemes}</div>
             ) : visibleSchemes.length === 0 ? (
-                <div className="card">No schemes match your current filter.</div>
+                <div className="card">{t.noMatch}</div>
             ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '16px' }}>
                     {visibleSchemes.map((scheme) => {
-                        const title = scheme.name || scheme.shortTitle || `Scheme #${scheme.id}`;
-                        const reasons = getEligibilityReasons(scheme, user);
-                        const docs = getDocumentsList(scheme);
+                        const title = scheme.name || scheme.shortTitle || t.schemeFallback(scheme.id);
+                        const reasons = getEligibilityReasons(scheme, user, t);
+                        const docs = getDocumentsList(scheme, t);
                         const applyInfo = getApplyLink(scheme);
                         const isExpanded = expandedId === scheme.id;
                         const cats = Array.isArray(scheme.category)
@@ -228,12 +309,12 @@ export default function SchemesPage() {
                                             ))}
                                             {scheme.requiresBpl && (
                                                 <span className="badge badge-warn" style={{ marginBottom: '4px' }}>
-                                                    BPL Required
+                                                    {t.bplRequired}
                                                 </span>
                                             )}
                                         </div>
                                         {mode === 'eligible' && user?.userId && (
-                                            <span className="badge">Eligible</span>
+                                            <span className="badge">{t.eligibleBadge}</span>
                                         )}
                                     </div>
 
@@ -255,7 +336,7 @@ export default function SchemesPage() {
                                                 fontSize: '13px',
                                             }}
                                         >
-                                            <strong>Benefit:</strong> {scheme.benefitAmount}
+                                            <strong>{t.benefitLabel}</strong> {scheme.benefitAmount}
                                         </div>
                                     )}
 
@@ -267,7 +348,7 @@ export default function SchemesPage() {
 
                                     <div>
                                         <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>
-                                            Eligibility Criteria
+                                            {t.eligibilityCriteria}
                                         </div>
                                         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                                             {reasons.map((item, idx) => (
@@ -291,14 +372,14 @@ export default function SchemesPage() {
                                         >
                                             {scheme.eligibilityNotes && (
                                                 <div>
-                                                    <strong>Additional Eligibility Notes:</strong>
+                                                    <strong>{t.additionalNotes}</strong>
                                                     <div style={{ marginTop: '2px', color: 'var(--text-muted)' }}>
                                                         {scheme.eligibilityNotes}
                                                     </div>
                                                 </div>
                                             )}
                                             <div>
-                                                <strong>Documents Usually Needed:</strong>
+                                                <strong>{t.documentsNeeded}</strong>
                                                 <ul style={{ margin: '4px 0 0 18px', padding: 0 }}>
                                                     {docs.map((doc, i) => (
                                                         <li key={i}>{doc}</li>
@@ -325,7 +406,7 @@ export default function SchemesPage() {
                                         style={{ padding: '6px 10px', fontSize: '12px' }}
                                         onClick={() => setExpandedId(isExpanded ? null : scheme.id)}
                                     >
-                                        {isExpanded ? 'Hide Details' : 'Documents & Details'}
+                                        {isExpanded ? t.hideDetails : t.docsAndDetails}
                                     </button>
 
                                     <a
@@ -335,7 +416,7 @@ export default function SchemesPage() {
                                         className="btn btn-primary"
                                         style={{ padding: '6px 12px', fontSize: '12px', textDecoration: 'none' }}
                                     >
-                                        {applyInfo.isOfficial ? 'Apply Now ↗' : 'Find Application Portal ↗'}
+                                        {applyInfo.isOfficial ? t.applyNow : t.findPortal}
                                     </a>
                                 </div>
                             </article>

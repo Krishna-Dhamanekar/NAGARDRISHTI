@@ -12,4 +12,5 @@ public class FeedbackRequest {
     private String complaintCategory;
     private Boolean schemeReceived;
     private Double amountReceived;
+    private String imageUrls;
 }

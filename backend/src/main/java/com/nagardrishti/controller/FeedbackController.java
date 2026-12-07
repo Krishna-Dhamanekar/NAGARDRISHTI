@@ -5,7 +5,13 @@ import com.nagardrishti.entity.Feedback;
 import com.nagardrishti.entity.User;
 import com.nagardrishti.repository.FeedbackRepository;
 import com.nagardrishti.repository.UserRepository;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,21 +20,118 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/feedback")
+@CrossOrigin(origins = "http://localhost:5173")
 public class FeedbackController {
 
+    private static final long MAX_FILE_SIZE_BYTES = 5L * 1024 * 1024; // 5 MB
+    private static final Set<String> ALLOWED_CONTENT_TYPES = Set.of(
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+    );
+
+    private final Path uploadDir = Paths.get("uploads", "feedback").toAbsolutePath().normalize();
     private final FeedbackRepository feedbackRepository;
     private final UserRepository userRepository;
 
     public FeedbackController(FeedbackRepository feedbackRepository, UserRepository userRepository) {
         this.feedbackRepository = feedbackRepository;
         this.userRepository = userRepository;
+    }
+
+    @PostMapping("/upload")
+    public ResponseEntity<?> uploadFeedbackImages(@RequestParam("files") MultipartFile[] files) {
+        if (files == null || files.length == 0) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Please select at least one image."));
+        }
+
+        List<String> savedUrls = new ArrayList<>();
+
+        try {
+            Files.createDirectories(uploadDir);
+
+            for (MultipartFile file : files) {
+                if (file == null || file.isEmpty()) {
+                    continue;
+                }
+
+                String contentType = file.getContentType();
+                if (contentType == null || !ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase())) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("message", "Only JPEG, PNG, and WebP images are allowed."));
+                }
+
+                if (file.getSize() > MAX_FILE_SIZE_BYTES) {
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("message", "Each image must be 5 MB or smaller."));
+                }
+
+                String originalName = StringUtils.cleanPath(
+                        file.getOriginalFilename() != null ? file.getOriginalFilename() : "image"
+                ).replaceAll("[^a-zA-Z0-9._-]", "_");
+
+                String storedFilename = UUID.randomUUID() + "-" + originalName;
+                Path targetPath = uploadDir.resolve(storedFilename).normalize();
+
+                if (!targetPath.startsWith(uploadDir)) {
+                    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                            .body(Map.of("message", "Invalid file path."));
+                }
+
+                Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+                savedUrls.add("/api/feedback/images/" + storedFilename);
+            }
+
+            if (savedUrls.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("message", "No valid image files were uploaded."));
+            }
+
+            return ResponseEntity.ok(Map.of("urls", savedUrls));
+        } catch (IOException ex) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Failed to store uploaded image: " + ex.getMessage()));
+        }
+    }
+
+    @GetMapping("/images/{filename:.+}")
+    public ResponseEntity<Resource> getFeedbackImage(@PathVariable String filename) {
+        try {
+            Path filePath = uploadDir.resolve(filename).normalize();
+            if (!filePath.startsWith(uploadDir) || !Files.exists(filePath) || !Files.isReadable(filePath)) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Resource resource = new UrlResource(filePath.toUri());
+            String detectedType = Files.probeContentType(filePath);
+            MediaType mediaType = (detectedType != null)
+                    ? MediaType.parseMediaType(detectedType)
+                    : MediaType.APPLICATION_OCTET_STREAM;
+
+            return ResponseEntity.ok()
+                    .contentType(mediaType)
+                    .body(resource);
+        } catch (MalformedURLException ex) {
+            return ResponseEntity.badRequest().build();
+        } catch (IOException ex) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
     @PostMapping
@@ -51,6 +154,7 @@ public class FeedbackController {
                 .complaintCategory(request.getComplaintCategory())
                 .schemeReceived(request.getSchemeReceived())
                 .amountReceived(request.getAmountReceived())
+                .imageUrls(request.getImageUrls())
                 .status("PENDING")
                 .upvoteCount(0)
                 .build();
