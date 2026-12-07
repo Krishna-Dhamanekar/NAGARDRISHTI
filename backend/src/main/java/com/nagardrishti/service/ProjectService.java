@@ -6,6 +6,7 @@ import com.nagardrishti.repository.ProjectRepository;
 import com.nagardrishti.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,6 +18,7 @@ public class ProjectService {
 
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public List<Project> getAllProjects() {
         return projectRepository.findAll();
@@ -34,6 +36,13 @@ public class ProjectService {
 
     public List<Project> searchByLocality(String pincode, String zone) {
         return projectRepository.findByPincodeOrZone(pincode, zone);
+    }
+
+    @Transactional
+    public Project createProject(Project project) {
+        Project savedProject = projectRepository.save(project);
+        notificationService.notifyUsersForNewProject(savedProject);
+        return savedProject;
     }
 
     public Map<String, Object> getProjectStats(List<Project> projects) {

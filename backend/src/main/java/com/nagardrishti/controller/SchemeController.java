@@ -3,6 +3,7 @@ package com.nagardrishti.controller;
 import com.nagardrishti.entity.Scheme;
 import com.nagardrishti.service.SchemeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,6 +19,12 @@ public class SchemeController {
     @GetMapping
     public ResponseEntity<List<Scheme>> getAllSchemes() {
         return ResponseEntity.ok(schemeService.getAllSchemes());
+    }
+
+    @PostMapping
+    public ResponseEntity<Scheme> createScheme(@RequestBody Scheme scheme) {
+        Scheme created = schemeService.createScheme(scheme);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping("/{id}")

@@ -16,26 +16,26 @@
       "occupation": "Farmer",
       "targetCategory": "Any",
       "eligibilityNotes": "Landholding farmer families with cultivable land recorded in land records; institutional landholders and certain higher-income/taxpayer categories are excluded.",
-      "requiredDocuments": "Aadhaar Card, Land Ownership Records (RTC/Khata), Bank Account Passbook (DBT/NPCI linked)",
+      "requiredDocuments": "Land Ownership Records (RTC/Khata), Bank Account Passbook (DBT/NPCI linked)",
       "applyUrl": "https://pmkisan.gov.in/"
     },
     {
       "id": "SCH-02",
-      "name": "Post-Matric Scholarship (SC/ST/OBC)",
+      "name": "Post-Matric Scholarship for Students",
       "shortTitle": "Post-Matric Scholarship",
       "level": "Central",
       "category": ["Education"],
       "benefitAmount": "Tuition / compulsory non-refundable fee + maintenance allowance",
-      "description": "Financial assistance for post-matriculation studies to eligible backward and marginalized students.",
-      "maxIncome": 250000,
+      "description": "Financial assistance for post-matriculation, degree, engineering, and diploma studies.",
+      "maxIncome": 500000,
       "requiresBpl": false,
-      "minAge": 14,
-      "maxAge": null,
+      "minAge": 17,
+      "maxAge": 28,
       "gender": "Any",
       "occupation": "Student",
-      "targetCategory": "SC/ST/OBC",
-      "eligibilityNotes": "Applicant must be enrolled in a recognized post-matriculation or college/diploma course and meet family income limits.",
-      "requiredDocuments": "Aadhaar Card, Caste Certificate, Income Certificate, Previous Marksheet, Fee Receipt, Bank Passbook",
+      "targetCategory": "Any",
+      "eligibilityNotes": "Applicant must be enrolled in a recognized post-matriculation, college, engineering, or diploma course and meet family income limits.",
+      "requiredDocuments": "Income Certificate, Previous Marksheet, Fee Receipt, Bank Passbook",
       "applyUrl": "https://scholarships.gov.in/"
     },
     {
@@ -54,7 +54,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Must be listed as woman head of household on an Antyodaya, BPL, or APL ration card; excludes households where applicant or spouse pays Income Tax or files GST.",
-      "requiredDocuments": "Aadhaar Card, Ration Card (AAY/BPL/APL), Aadhaar-seeded Bank Passbook, Mobile Number",
+      "requiredDocuments": "Ration Card (AAY/BPL/APL), Bank Passbook, Mobile Number",
       "applyUrl": "https://sevasindhu.karnataka.gov.in/"
     },
     {
@@ -73,7 +73,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Covers eligible deprived/low-income households identified under SECC / ration card / state health linkage criteria at empanelled hospitals.",
-      "requiredDocuments": "Aadhaar Card, Ration Card / Family ID, Mobile Number",
+      "requiredDocuments": "Ration Card / Family ID, Mobile Number",
       "applyUrl": "https://beneficiary.nha.gov.in/"
     },
     {
@@ -90,9 +90,9 @@
       "maxAge": null,
       "gender": "Any",
       "occupation": "Any",
-      "targetCategory": "EWS/LIG",
+      "targetCategory": "Any",
       "eligibilityNotes": "Applicant or family should not own a pucca house anywhere in India and must satisfy PMAY-U / PMAY-G household criteria.",
-      "requiredDocuments": "Aadhaar Card, Income Certificate, Land/Property or Residence Proof, Bank Account Details",
+      "requiredDocuments": "Income Certificate, Land/Property or Residence Proof, Bank Account Details",
       "applyUrl": "https://pmaymis.gov.in/"
     },
     {
@@ -111,7 +111,7 @@
       "occupation": "Entrepreneur / Self-Employed",
       "targetCategory": "Any",
       "eligibilityNotes": "Available to Indian citizens with a viable non-farm business plan across manufacturing, trading, services, or allied agri-activities.",
-      "requiredDocuments": "Aadhaar Card, PAN Card, Business Plan / Quotation, Address & Bank Statements",
+      "requiredDocuments": "PAN Card, Business Plan / Quotation, Address & Bank Statements",
       "applyUrl": "https://www.mudra.org.in/"
     },
     {
@@ -130,7 +130,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Applicant must be at least 60 years old and belong to a BPL household as per central and state guidelines.",
-      "requiredDocuments": "Age Proof / Aadhaar Card, BPL Ration Card, Income Certificate, Bank Account Passbook",
+      "requiredDocuments": "Age Proof, BPL Ration Card, Income Certificate, Bank Account Passbook",
       "applyUrl": "https://nsap.nic.in/"
     },
     {
@@ -149,7 +149,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Applicant must be a widow aged 40–59 belonging to a BPL household (at age 60+, beneficiaries transition under old-age pension rules).",
-      "requiredDocuments": "Aadhaar Card, Spouse Death Certificate, BPL Ration Card, Bank Account Passbook",
+      "requiredDocuments": "Spouse Death Certificate, BPL Ration Card, Bank Account Passbook",
       "applyUrl": "https://nsap.nic.in/"
     },
     {
@@ -168,7 +168,7 @@
       "occupation": "Any",
       "targetCategory": "PwD",
       "eligibilityNotes": "Applicant must be aged 18–79 with qualifying severe or multiple disability (typically 80% or above per scheme rules) from a BPL household.",
-      "requiredDocuments": "Aadhaar Card, UDID / Disability Certificate, BPL Ration Card, Bank Account Passbook",
+      "requiredDocuments": "UDID / Disability Certificate, BPL Ration Card, Bank Account Passbook",
       "applyUrl": "https://nsap.nic.in/"
     },
     {
@@ -187,7 +187,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Account can be opened by a parent or legal guardian for a girl child below 10 years of age (up to two girl children per family).",
-      "requiredDocuments": "Girl Child Birth Certificate, Guardian Aadhaar & PAN, Address Proof, Initial Deposit",
+      "requiredDocuments": "Girl Child Birth Certificate, Guardian PAN, Address Proof, Initial Deposit",
       "applyUrl": "https://www.indiapost.gov.in/"
     },
     {
@@ -206,7 +206,7 @@
       "occupation": "Farmer",
       "targetCategory": "Any",
       "eligibilityNotes": "Open to loanee and non-loanee farmers growing notified crops in notified areas with insurable interest.",
-      "requiredDocuments": "Aadhaar Card, Land Records (RTC) / Sowing Declaration, Bank Passbook",
+      "requiredDocuments": "Land Records (RTC) / Sowing Declaration, Bank Passbook",
       "applyUrl": "https://pmfby.gov.in/"
     },
     {
@@ -225,7 +225,7 @@
       "occupation": "Farmer",
       "targetCategory": "Any",
       "eligibilityNotes": "Available to owner-cultivators, tenant farmers/sharecroppers, SHGs/JLGs, and farmers engaged in animal husbandry or fisheries.",
-      "requiredDocuments": "Aadhaar Card, Land / Cultivation Proof, Passport Photo, Bank KYC",
+      "requiredDocuments": "Land / Cultivation Proof, Passport Photo, Bank KYC",
       "applyUrl": "https://www.myscheme.gov.in/"
     },
     {
@@ -244,7 +244,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Adult woman (18+) from an eligible poor/BPL/AAY household that does not already have an active LPG connection.",
-      "requiredDocuments": "Aadhaar Card, Ration Card / Household Proof, Bank Account Passbook, Photo",
+      "requiredDocuments": "Ration Card / Household Proof, Bank Account Passbook, Photo",
       "applyUrl": "https://www.pmuy.gov.in/"
     },
     {
@@ -263,7 +263,7 @@
       "occupation": "Artisan / Craftsman",
       "targetCategory": "Any",
       "eligibilityNotes": "Self-employed artisans and craftspeople working with hands and tools in 18 notified trades; one member per family.",
-      "requiredDocuments": "Aadhaar Card, Mobile Number, Bank Account Details, Trade / Verification Details",
+      "requiredDocuments": "Mobile Number, Bank Account Details, Trade / Verification Details",
       "applyUrl": "https://pmvishwakarma.gov.in/"
     },
     {
@@ -282,7 +282,7 @@
       "occupation": "Street Vendor",
       "targetCategory": "Any",
       "eligibilityNotes": "Street vendors vending in urban areas with a Certificate of Vending / ID card or Town Vending Committee Letter of Recommendation.",
-      "requiredDocuments": "Aadhaar Card, Vending Certificate / TVC Recommendation Letter, Bank Account Details",
+      "requiredDocuments": "Vending Certificate / TVC Recommendation Letter, Bank Account Details",
       "applyUrl": "https://pmsvanidhi.mohua.gov.in/"
     },
     {
@@ -301,7 +301,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Indian citizen aged 18–40 with a savings bank/post office account; not an income-tax payer as per scheme rules.",
-      "requiredDocuments": "Aadhaar Card, Savings Bank / Post Office Account, Active Mobile Number",
+      "requiredDocuments": "Savings Bank / Post Office Account, Active Mobile Number",
       "applyUrl": "https://www.npscra.nsdl.co.in/nsdl/scheme-details/APY.php"
     },
     {
@@ -320,7 +320,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Individual bank or post office savings account holders aged 18–50 years who consent to auto-debit.",
-      "requiredDocuments": "Aadhaar Card, Bank / Post Office Account, Nominee Details",
+      "requiredDocuments": "Bank / Post Office Account, Nominee Details",
       "applyUrl": "https://jansuraksha.gov.in/"
     },
     {
@@ -339,7 +339,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Individual bank or post office savings account holders aged 18–70 years with auto-debit enabled.",
-      "requiredDocuments": "Aadhaar Card, Bank / Post Office Account, Nominee Details",
+      "requiredDocuments": "Bank / Post Office Account, Nominee Details",
       "applyUrl": "https://jansuraksha.gov.in/"
     },
     {
@@ -358,7 +358,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Pregnant and lactating women meeting Mission Shakti / PMMVY eligibility and health registration criteria.",
-      "requiredDocuments": "Aadhaar Card, MCP Card / Health Record, Bank Account Passbook",
+      "requiredDocuments": "MCP Card / Health Record, Bank Account Passbook",
       "applyUrl": "https://pmmvy.wcd.gov.in/"
     },
     {
@@ -367,8 +367,8 @@
       "shortTitle": "NMMSS",
       "level": "Central",
       "category": ["Education"],
-      "benefitAmount": "₹12,000 / year (₹1,000 / month for eligible Class IX–XII studies)",
-      "description": "Scholarship for meritorious Class VIII students from low-income families to curb dropouts.",
+      "benefitAmount": "₹12,000 / year (₹1,000 / month for eligible school studies)",
+      "description": "Scholarship for meritorious students from low-income families to curb dropouts.",
       "maxIncome": 350000,
       "requiresBpl": false,
       "minAge": 12,
@@ -376,8 +376,8 @@
       "gender": "Any",
       "occupation": "Student",
       "targetCategory": "Any",
-      "eligibilityNotes": "Students studying in government/government-aided/local body schools who clear the Class VIII selection test and meet parental income limits.",
-      "requiredDocuments": "Class VIII Selection Certificate / Marksheet, Income Certificate, Caste/Disability Certificate (if applicable), Bank Passbook",
+      "eligibilityNotes": "Students studying in government/government-aided/local body schools who clear the selection test and meet parental income limits.",
+      "requiredDocuments": "Selection Certificate / Marksheet, Income Certificate, Bank Passbook",
       "applyUrl": "https://scholarships.gov.in/"
     },
     {
@@ -406,7 +406,7 @@
       "level": "Central",
       "category": ["Education", "Finance"],
       "benefitAmount": "Free short-term skill training, assessment & NSQF certification",
-      "description": "Industry-aligned vocational skill training and placement support for youth.",
+      "description": "Industry-aligned vocational skill training and placement support for students and youth.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 15,
@@ -414,8 +414,8 @@
       "gender": "Any",
       "occupation": "Student / Job Seeker",
       "targetCategory": "Any",
-      "eligibilityNotes": "Indian youth seeking industry-recognized short-term skill training or recognition of prior learning (RPL) at accredited centers.",
-      "requiredDocuments": "Aadhaar Card, Identity & Age Proof, Educational Qualification Proof, Bank Account Details",
+      "eligibilityNotes": "Students and youth seeking industry-recognized short-term skill training or recognition of prior learning (RPL) at accredited centers.",
+      "requiredDocuments": "Identity & Age Proof, Educational Qualification Proof, Bank Account Details",
       "applyUrl": "https://www.pmkvyofficial.org/"
     },
     {
@@ -425,16 +425,16 @@
       "level": "Central",
       "category": ["Finance"],
       "benefitAmount": "Composite bank loans from ₹10 Lakh to ₹1 Crore",
-      "description": "Composite loans for greenfield enterprises set up by SC/ST and women entrepreneurs.",
+      "description": "Composite loans for greenfield enterprises set up by entrepreneurs.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 18,
       "maxAge": null,
       "gender": "Any",
       "occupation": "Entrepreneur",
-      "targetCategory": "SC/ST/Women",
-      "eligibilityNotes": "SC, ST, or women entrepreneurs setting up a new (greenfield) manufacturing, services, or trading enterprise; at least 51% shareholding by SC/ST/woman.",
-      "requiredDocuments": "Aadhaar Card, Caste Certificate (if SC/ST), Project Report, Business Address & Bank KYC",
+      "targetCategory": "Any",
+      "eligibilityNotes": "Entrepreneurs setting up a new (greenfield) manufacturing, services, or trading enterprise per scheme guidelines.",
+      "requiredDocuments": "Project Report, Business Address & Bank KYC",
       "applyUrl": "https://www.standupmitra.in/"
     },
     {
@@ -442,7 +442,7 @@
       "name": "MGNREGA Wage Employment",
       "shortTitle": "MGNREGA",
       "level": "Central",
-      "category": ["Agriculture", "Social Welfare"],
+      "category": ["Social Welfare"],
       "benefitAmount": "Up to 100 days guaranteed unskilled manual wage work per household/year",
       "description": "Livelihood security through public works like water conservation, rural roads, and land development.",
       "maxIncome": null,
@@ -453,7 +453,7 @@
       "occupation": "Rural Worker",
       "targetCategory": "Any",
       "eligibilityNotes": "Adult members of rural households willing to do unskilled manual work under Gram Panchayat / job card registration.",
-      "requiredDocuments": "MGNREGA Job Card, Aadhaar Card, Bank / Post Office Account",
+      "requiredDocuments": "MGNREGA Job Card, Bank / Post Office Account",
       "applyUrl": "https://nrega.nic.in/"
     },
     {
@@ -463,7 +463,7 @@
       "level": "Central",
       "category": ["Health", "Women"],
       "benefitAmount": "Cash assistance for institutional delivery (varies by rural/urban & state category)",
-      "description": "Promotes institutional childbirth and maternal/neonatal care among low-income pregnant women.",
+      "description": "Promotes institutional childbirth and maternal/neonatal care among women.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 19,
@@ -471,8 +471,8 @@
       "gender": "Female",
       "occupation": "Any",
       "targetCategory": "Any",
-      "eligibilityNotes": "Pregnant women (especially from BPL, SC, ST, or notified LPS/HPS categories) delivering at government or accredited private health facilities.",
-      "requiredDocuments": "Aadhaar Card, JSY / MCP Card, BPL or SC/ST Certificate (if applicable), Bank Passbook",
+      "eligibilityNotes": "Pregnant women delivering at government or accredited private health facilities.",
+      "requiredDocuments": "JSY / MCP Card, Bank Passbook",
       "applyUrl": "https://nhm.gov.in/"
     },
     {
@@ -491,7 +491,7 @@
       "occupation": "Any",
       "targetCategory": "Senior Citizen",
       "eligibilityNotes": "Senior citizens aged 60+ belonging to a BPL household or having monthly income up to ₹15,000 with age-related infirmity/disability.",
-      "requiredDocuments": "Aadhaar Card, Age Proof, BPL Card / Income Certificate, Assessment Camp / Medical Record",
+      "requiredDocuments": "Age Proof, BPL Card / Income Certificate, Assessment Camp / Medical Record",
       "applyUrl": "https://www.myscheme.gov.in/"
     },
     {
@@ -509,13 +509,13 @@
       "gender": "Any",
       "occupation": "Any",
       "targetCategory": "PwD",
-      "eligibilityNotes": "Indian citizens holding a valid disability certificate (40% or more) with monthly/annual family income within ADIP limits.",
-      "requiredDocuments": "Disability / UDID Certificate (40%+), Aadhaar Card, Income Certificate, Passport Photo",
+      "eligibilityNotes": "Citizens holding a valid disability certificate (40% or more) with family income within ADIP limits.",
+      "requiredDocuments": "Disability / UDID Certificate (40%+), Income Certificate, Passport Photo",
       "applyUrl": "https://www.myscheme.gov.in/"
     },
     {
       "id": "SCH-28",
-      "name": "PM Solar Rooftop / Sury Ghar Free Electricity",
+      "name": "PM Solar Rooftop / Surya Ghar Free Electricity",
       "shortTitle": "PM Surya Ghar",
       "level": "Central",
       "category": ["Housing", "Finance"],
@@ -529,7 +529,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Residential households with a valid domestic electricity connection and suitable roof space for grid-connected rooftop solar.",
-      "requiredDocuments": "Latest Electricity Bill, Aadhaar Card, Roof Ownership / NOC Proof, Bank Account Details",
+      "requiredDocuments": "Latest Electricity Bill, Roof Ownership / NOC Proof, Bank Account Details",
       "applyUrl": "https://pmsuryaghar.gov.in/"
     },
     {
@@ -548,7 +548,7 @@
       "occupation": "Farmer",
       "targetCategory": "Any",
       "eligibilityNotes": "Small and marginal farmers aged 18–40 owning cultivable land up to 2 hectares as per state land records, subject to scheme exclusions.",
-      "requiredDocuments": "Aadhaar Card, Land Ownership Record (RTC), Savings Bank Account / Jan Dhan Account",
+      "requiredDocuments": "Land Ownership Record (RTC), Savings Bank Account / Jan Dhan Account",
       "applyUrl": "https://maandhan.in/"
     },
     {
@@ -567,7 +567,7 @@
       "occupation": "Unorganized Worker",
       "targetCategory": "Any",
       "eligibilityNotes": "Unorganized sector workers aged 18–40 with monthly income up to ₹15,000; not covered under EPFO/ESIC or paying income tax.",
-      "requiredDocuments": "Aadhaar Card, Savings Bank / Jan Dhan Account, Mobile Number",
+      "requiredDocuments": "Savings Bank / Jan Dhan Account, Mobile Number",
       "applyUrl": "https://maandhan.in/"
     },
     {
@@ -576,7 +576,7 @@
       "shortTitle": "Pre-Matric Minority",
       "level": "Central",
       "category": ["Education"],
-      "benefitAmount": "Scholarship / fee & maintenance support for Classes IX–X",
+      "benefitAmount": "Scholarship / fee & maintenance support for school students",
       "description": "Educational assistance for minority community students from eligible low-income households.",
       "maxIncome": 100000,
       "requiresBpl": false,
@@ -585,8 +585,8 @@
       "gender": "Any",
       "occupation": "Student",
       "targetCategory": "Minority",
-      "eligibilityNotes": "Students from notified minority communities enrolled in Classes IX–X with at least 50% marks in the previous exam and family income within limit.",
-      "requiredDocuments": "Aadhaar Card, Minority / Income Certificate, Previous Class Marksheet, School Bonafide, Bank Passbook",
+      "eligibilityNotes": "Students from notified minority communities with qualifying marks and family income within limit.",
+      "requiredDocuments": "Minority / Income Certificate, Previous Class Marksheet, School Bonafide, Bank Passbook",
       "applyUrl": "https://scholarships.gov.in/"
     },
     {
@@ -605,7 +605,7 @@
       "occupation": "Student",
       "targetCategory": "Minority",
       "eligibilityNotes": "Students admitted to approved technical/professional UG or PG courses with qualifying academic performance and family income within limit.",
-      "requiredDocuments": "Aadhaar Card, Income Certificate, Previous Marksheet, Admission / Fee Receipt, Bank Passbook",
+      "requiredDocuments": "Income Certificate, Previous Marksheet, Admission / Fee Receipt, Bank Passbook",
       "applyUrl": "https://scholarships.gov.in/"
     },
     {
@@ -613,7 +613,7 @@
       "name": "PM Formalisation of Micro Food Enterprises",
       "shortTitle": "PMFME",
       "level": "Central",
-      "category": ["Agriculture", "Finance"],
+      "category": ["Finance"],
       "benefitAmount": "35% credit-linked capital subsidy (up to ₹10 Lakh per unit)",
       "description": "Financial and technical upgrade support for micro food processing units and FPOs.",
       "maxIncome": null,
@@ -624,7 +624,7 @@
       "occupation": "Food Processor / Entrepreneur",
       "targetCategory": "Any",
       "eligibilityNotes": "Existing micro food processing units, individual entrepreneurs, SHGs, FPOs, or cooperatives upgrading or setting up food processing units.",
-      "requiredDocuments": "Aadhaar Card, DPR / Business Plan, Bank Account & KYC, Udyam / Land or Lease Proof",
+      "requiredDocuments": "DPR / Business Plan, Bank Account & KYC, Udyam / Land or Lease Proof",
       "applyUrl": "https://pmfme.mofpi.gov.in/"
     },
     {
@@ -634,7 +634,7 @@
       "level": "Central",
       "category": ["Agriculture", "Finance"],
       "benefitAmount": "Up to 50% capital subsidy (up to ₹50 Lakh depending on component)",
-      "description": "Promotes commercial poultry, sheep, goat, and piggery entrepreneurship.",
+      "description": "Promotes commercial poultry, sheep, goat, and piggery entrepreneurship for farmers.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 18,
@@ -642,8 +642,8 @@
       "gender": "Any",
       "occupation": "Farmer / Entrepreneur",
       "targetCategory": "Any",
-      "eligibilityNotes": "Individuals, FPOs, SHGs, JLGs, and Section 8 companies setting up eligible poultry, sheep/goat, or piggery units.",
-      "requiredDocuments": "Aadhaar Card, Detailed Project Report, Land / Shed Proof, Bank Loan Sanction / KYC",
+      "eligibilityNotes": "Farmers, FPOs, SHGs, and entrepreneurs setting up eligible poultry, sheep/goat, or piggery units.",
+      "requiredDocuments": "Detailed Project Report, Land / Shed Proof, Bank Loan Sanction / KYC",
       "applyUrl": "https://nlm.udyamimitra.in/"
     },
     {
@@ -651,7 +651,7 @@
       "name": "PM Matsya Sampada Yojana",
       "shortTitle": "PMMSY",
       "level": "Central",
-      "category": ["Agriculture", "Finance"],
+      "category": ["Finance"],
       "benefitAmount": "40%–60% subsidy on eligible fisheries & aquaculture assets",
       "description": "Supports aquaculture, boats, cold chain, and fisher welfare across marine and inland sectors.",
       "maxIncome": null,
@@ -659,10 +659,10 @@
       "minAge": 18,
       "maxAge": null,
       "gender": "Any",
-      "occupation": "Fisher / Aquaculture Farmer",
+      "occupation": "Fisher / Aquaculture Worker",
       "targetCategory": "Any",
-      "eligibilityNotes": "Fishers, fish farmers, fish workers, SHGs, cooperatives, and fisheries entrepreneurs across notified activities.",
-      "requiredDocuments": "Aadhaar Card, Fisher / Pond / Land Records, Project Proposal, Bank Account Details",
+      "eligibilityNotes": "Fishers, fish workers, SHGs, cooperatives, and fisheries enterprises across notified activities.",
+      "requiredDocuments": "Fisher / Pond / Land Records, Project Proposal, Bank Account Details",
       "applyUrl": "https://dof.gov.in/pmmsy"
     },
     {
@@ -672,7 +672,7 @@
       "level": "State",
       "category": ["Women"],
       "benefitAmount": "Zero-fare travel on ordinary / non-AC state transport buses within Karnataka",
-      "description": "Free intrastate public bus commute for women and girl students with valid ID.",
+      "description": "Free intrastate public bus commute for women with valid ID.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 5,
@@ -680,8 +680,8 @@
       "gender": "Female",
       "occupation": "Any",
       "targetCategory": "Any",
-      "eligibilityNotes": "Women and female students domiciled in Karnataka travelling on ordinary KSRTC/BMTC/NWKRTC/KKRTC buses (excludes luxury/AC/sleeper/inter-state services).",
-      "requiredDocuments": "Valid Karnataka Domicile / Residence Proof, Aadhaar Card / Shakti Smart Card",
+      "eligibilityNotes": "Women domiciled in Karnataka travelling on ordinary state transport buses (excludes luxury/AC/sleeper/inter-state services).",
+      "requiredDocuments": "Domicile / Residence Proof, Shakti Smart Card",
       "applyUrl": "https://sevasindhu.karnataka.gov.in/"
     },
     {
@@ -699,8 +699,8 @@
       "gender": "Any",
       "occupation": "Unemployed Graduate",
       "targetCategory": "Any",
-      "eligibilityNotes": "Karnataka domicile degree/diploma holders who have not secured regular employment or higher-study enrollment within the qualifying window after graduation.",
-      "requiredDocuments": "Aadhaar Card, Degree / Diploma Provisional or Final Certificate, Karnataka Domicile Proof, Bank Passbook",
+      "eligibilityNotes": "Domicile degree/diploma holders who have not secured regular employment or higher-study enrollment within the qualifying window after graduation.",
+      "requiredDocuments": "Degree / Diploma Provisional or Final Certificate, Domicile Proof, Bank Passbook",
       "applyUrl": "https://sevasindhu.karnataka.gov.in/"
     },
     {
@@ -718,8 +718,8 @@
       "gender": "Any",
       "occupation": "Any",
       "targetCategory": "Any",
-      "eligibilityNotes": "Registered domestic electricity consumers (including eligible tenants) in Karnataka who enroll with their BESCOM/MESCOM/HESCOM/GESCOM account ID.",
-      "requiredDocuments": "Electricity Account ID (Connection Number), Aadhaar Card, Mobile Number",
+      "eligibilityNotes": "Registered domestic electricity consumers (including eligible tenants) who enroll with their electricity account ID.",
+      "requiredDocuments": "Electricity Account ID (Connection Number), Mobile Number",
       "applyUrl": "https://sevasindhu.karnataka.gov.in/"
     },
     {
@@ -737,8 +737,8 @@
       "gender": "Any",
       "occupation": "Any",
       "targetCategory": "Any",
-      "eligibilityNotes": "Antyodaya Anna Yojana (AAY) and Priority Household (PHH / BPL) ration card holders registered in Karnataka.",
-      "requiredDocuments": "BPL / AAY Ration Card, Aadhaar Card of Household Members, Bank Account Details",
+      "eligibilityNotes": "Antyodaya Anna Yojana (AAY) and Priority Household (PHH / BPL) ration card holders.",
+      "requiredDocuments": "BPL / AAY Ration Card, Household Member Details, Bank Account Details",
       "applyUrl": "https://ahara.karnataka.gov.in/"
     },
     {
@@ -757,7 +757,7 @@
       "occupation": "Farmer",
       "targetCategory": "Any",
       "eligibilityNotes": "Farmers with agricultural land and a water source (borewell/open well/farm pond) applying through state agriculture/horticulture portals.",
-      "requiredDocuments": "Aadhaar Card, RTC / Pahani Land Record, Caste Certificate (if applicable), Bank Passbook",
+      "requiredDocuments": "RTC / Pahani Land Record, Bank Passbook",
       "applyUrl": "https://fruits.karnataka.gov.in/"
     },
     {
@@ -776,7 +776,7 @@
       "occupation": "Student",
       "targetCategory": "Any",
       "eligibilityNotes": "Female students admitted through merit/quota in participating state government/aided/university degree or technical programs meeting income rules.",
-      "requiredDocuments": "Aadhaar Card, Domicile / Study Certificate, Income Certificate, Admission & Fee Receipt",
+      "requiredDocuments": "Domicile / Study Certificate, Income Certificate, Admission & Fee Receipt",
       "applyUrl": "https://ssp.postmatric.karnataka.gov.in/"
     },
     {
@@ -795,7 +795,7 @@
       "occupation": "Any",
       "targetCategory": "Senior Citizen",
       "eligibilityNotes": "Senior citizens aged 60 and above seeking cataract treatment, vision screening, or geriatric care at empanelled/government health facilities.",
-      "requiredDocuments": "Aadhaar / Senior Citizen ID, Age Proof, Referral / Ophthalmic Checkup Slip",
+      "requiredDocuments": "Senior Citizen ID, Age Proof, Referral / Ophthalmic Checkup Slip",
       "applyUrl": "https://arogya.karnataka.gov.in/"
     },
     {
@@ -814,7 +814,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Houseless or kutcha-house rural families selected through Gram Sabha / housing scheme lists meeting income and BPL criteria.",
-      "requiredDocuments": "Aadhaar Card, BPL / Ration Card, Income Certificate, Gram Panchayat Approval / Site Proof",
+      "requiredDocuments": "BPL / Ration Card, Income Certificate, Gram Panchayat Approval / Site Proof",
       "applyUrl": "https://ashraya.karnataka.gov.in/"
     },
     {
@@ -833,7 +833,7 @@
       "occupation": "SHG Member / Self-Employed",
       "targetCategory": "Any",
       "eligibilityNotes": "Active members of women Self-Help Groups registered under state livelihood / NRLM / urban mission federations.",
-      "requiredDocuments": "SHG Group Resolution & Passbook, Member Aadhaar Card, Bank Account Details",
+      "requiredDocuments": "SHG Group Resolution & Passbook, Bank Account Details",
       "applyUrl": "https://www.myscheme.gov.in/"
     },
     {
@@ -852,7 +852,7 @@
       "occupation": "Weaver / Artisan",
       "targetCategory": "Any",
       "eligibilityNotes": "Registered handloom weavers, powerloom workers, and traditional artisans meeting state handloom/craft department criteria.",
-      "requiredDocuments": "Artisan / Weaver ID Card, Aadhaar Card, Income Certificate, Bank Passbook",
+      "requiredDocuments": "Artisan / Weaver ID Card, Income Certificate, Bank Passbook",
       "applyUrl": "https://sevasindhu.karnataka.gov.in/"
     },
     {
@@ -863,15 +863,15 @@
       "category": ["Education"],
       "benefitAmount": "Subsidized/free learning device or digital study grant (subject to active notification)",
       "description": "Bridges digital learning gaps for high school and college students.",
-      "maxIncome": 300000,
+      "maxIncome": 500000,
       "requiresBpl": false,
-      "minAge": 14,
-      "maxAge": 25,
+      "minAge": 15,
+      "maxAge": 26,
       "gender": "Any",
       "occupation": "Student",
       "targetCategory": "Any",
-      "eligibilityNotes": "Enrolled students in eligible government/aided high schools, PU colleges, or degree institutions meeting family income thresholds.",
-      "requiredDocuments": "Aadhaar Card, Student ID / Bonafide Certificate, Income Certificate, Bank Passbook",
+      "eligibilityNotes": "Enrolled students in eligible schools, PU colleges, or degree institutions meeting family income thresholds.",
+      "requiredDocuments": "Student ID / Bonafide Certificate, Income Certificate, Bank Passbook",
       "applyUrl": "https://ssp.postmatric.karnataka.gov.in/"
     },
     {
@@ -890,7 +890,7 @@
       "occupation": "Any",
       "targetCategory": "Any",
       "eligibilityNotes": "Patients diagnosed with chronic kidney disease requiring dialysis or cancer requiring chemotherapy/radiation/surgery under state health schemes.",
-      "requiredDocuments": "Aadhaar Card, Ration / Health Card, Nephrologist / Oncologist Diagnosis & Prescription",
+      "requiredDocuments": "Ration / Health Card, Nephrologist / Oncologist Diagnosis & Prescription",
       "applyUrl": "https://arogya.karnataka.gov.in/"
     },
     {
@@ -900,7 +900,7 @@
       "level": "State",
       "category": ["Agriculture", "Finance"],
       "benefitAmount": "Capital subsidy (typically up to 35%–50% per scheme guidelines) for cold storage/pack-house",
-      "description": "Reduces post-harvest spoilage of fruits, vegetables, and perishable produce.",
+      "description": "Reduces post-harvest spoilage of fruits, vegetables, and perishable produce for farmers.",
       "maxIncome": null,
       "requiresBpl": false,
       "minAge": 18,
@@ -908,8 +908,8 @@
       "gender": "Any",
       "occupation": "Farmer / FPO",
       "targetCategory": "Any",
-      "eligibilityNotes": "Individual farmers, FPOs, SHGs, cooperatives, and agri-enterprises building post-harvest storage or cold-chain infrastructure.",
-      "requiredDocuments": "Aadhaar Card, Land / Lease Document, Detailed Project Report, Bank Appraisal",
+      "eligibilityNotes": "Farmers, FPOs, SHGs, cooperatives, and agri-enterprises building post-harvest storage or cold-chain infrastructure.",
+      "requiredDocuments": "Land / Lease Document, Detailed Project Report, Bank Appraisal",
       "applyUrl": "https://horticulture.karnataka.gov.in/"
     },
     {
@@ -927,8 +927,8 @@
       "gender": "Any",
       "occupation": "Unorganized / Construction Worker",
       "targetCategory": "Any",
-      "eligibilityNotes": "Registered unorganized or construction workers (e-Shram / state welfare board) in the event of workplace or covered accidental injury/death.",
-      "requiredDocuments": "Worker Registration / e-Shram Card, Aadhaar Card, FIR / Medical or Death Certificate, Bank Passbook",
+      "eligibilityNotes": "Registered unorganized or construction workers in the event of workplace or covered accidental injury/death.",
+      "requiredDocuments": "Worker Registration Card, FIR / Medical or Death Certificate, Bank Passbook",
       "applyUrl": "https://eshram.gov.in/"
     },
     {
@@ -947,7 +947,7 @@
       "occupation": "Startup Founder / Student",
       "targetCategory": "Any",
       "eligibilityNotes": "Early-stage incorporated startups or student innovation teams with an innovative product/solution applying through recognized incubators or state calls.",
-      "requiredDocuments": "Incorporation / Startup Recognition Certificate, Pitch Deck & Prototype Details, Founder KYC, Bank Account",
+      "requiredDocuments": "Incorporation / Startup Recognition Certificate, Pitch Deck & Prototype Details, Bank Account",
       "applyUrl": "https://startup.karnataka.gov.in/"
     }
   ],

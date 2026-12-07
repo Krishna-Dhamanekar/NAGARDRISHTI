@@ -1,45 +1,46 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import api from '../api/client';
 import { getStoredUser } from '../api/auth';
+import { useLanguage } from '../context/LanguageContext';
 
 const COPY = {
     en: {
-        badge: 'Scheme Assistant',
-        title: 'AI Scheme Assistant',
-        subtitle: 'Chat for scheme insights, eligibility checks, and application strategies tailored to your profile.',
+        badge: 'Schemes & Projects AI',
+        title: 'NagarDrishti AI Assistant',
+        subtitle: 'Ask about welfare scheme eligibility, benefits, and documents—or check infrastructure project status, budgets, and progress.',
         greeting: (name) =>
-            `Hello ${name || 'Citizen'}! Ask me about eligible municipal schemes, rules, or steps to apply.`,
+            `Hello ${name || 'Citizen'}! I can help you check welfare scheme eligibility and track municipal & infrastructure projects from our database.`,
         starterPrompts: [
             'Which welfare schemes am I eligible for based on my profile?',
-            'How can I improve my eligibility or prepare documents to apply?',
-            'Explain the income, age, and BPL rules for available schemes.',
+            'Show active infrastructure projects, their status, budget, and completion %.',
+            'Compare available schemes and ongoing projects in my area or zone.',
         ],
-        placeholder: 'Ask about eligibility, income/age/BPL rules, or how to apply...',
+        placeholder: 'Ask about welfare schemes, eligibility, or infrastructure projects...',
         send: 'Send',
         sending: 'Sending...',
         thinking: 'Thinking...',
         retrying: 'Model busy, retrying...',
         emptyReply: 'No response received from the assistant.',
-        defaultError: 'Failed to reach the AI Scheme Assistant. Check that the backend and Gemini API key are configured.',
+        defaultError: 'Failed to reach the AI Assistant. Check that the backend and Gemini API key are configured.',
     },
     kn: {
-        badge: 'ಯೋಜನೆ ಸಹಾಯಕ',
-        title: 'AI ಯೋಜನೆ ಸಹಾಯಕ',
-        subtitle: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಆಧರಿಸಿ ಯೋಜನೆಗಳ ಅರ್ಹತೆ, ನಿಯಮಗಳು ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನಗಳ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ.',
+        badge: 'ಯೋಜನೆ ಮತ್ತು ಕಾಮಗಾರಿ AI',
+        title: 'ನಗರದೃಷ್ಟಿ AI ಸಹಾಯಕ',
+        subtitle: 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳ ಅರ್ಹತೆ, ಸೌಲಭ್ಯ ಮತ್ತು ದಾಖಲೆಗಳ ಬಗ್ಗೆ ಅಥವಾ ಮೂಲಸೌಕರ್ಯ ಕಾಮಗಾರಿಗಳ ಸ್ಥಿತಿ, ಬಜೆಟ್ ಮತ್ತು ಪ್ರಗತಿಯ ಬಗ್ಗೆ ಕೇಳಿ.',
         greeting: (name) =>
-            `ನಮಸ್ಕಾರ ${name || 'ನಾಗರಿಕರೆ'}! ಅರ್ಹ ಯೋಜನೆಗಳು, ನಿಯಮಗಳು ಅಥವಾ ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಕ್ರಮಗಳ ಬಗ್ಗೆ ಕೇಳಿ.`,
+            `ನಮಸ್ಕಾರ ${name || 'ನಾಗರಿಕರೆ'}! ನಮ್ಮ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿರುವ ಕಲ್ಯಾಣ ಯೋಜನೆಗಳ ಅರ್ಹತೆ ಹಾಗೂ ನಗರ ಕಾಮಗಾರಿಗಳ ಮಾಹಿತಿಯನ್ನು ನಾನು ನೀಡಬಲ್ಲೆ.`,
         starterPrompts: [
             'ನನ್ನ ಪ್ರೊಫೈಲ್ ಆಧಾರದ ಮೇಲೆ ನಾನು ಯಾವ ಕಲ್ಯಾಣ ಯೋಜನೆಗಳಿಗೆ ಅರ್ಹನಾಗಿದ್ದೇನೆ?',
-            'ಅರ್ಹತೆಯನ್ನು ಸುಧಾರಿಸಲು ಅಥವಾ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ದಾಖಲೆಗಳನ್ನು ಹೇಗೆ ಸಿದ್ಧಪಡಿಸುವುದು?',
-            'ಲಭ್ಯವಿರುವ ಯೋಜನೆಗಳ ಆದಾಯ, ವಯಸ್ಸು ಮತ್ತು BPL ನಿಯಮಗಳನ್ನು ವಿವರಿಸಿ.',
+            'ಚಾಲ್ತಿಯಲ್ಲಿರುವ ಕಾಮಗಾರಿಗಳ ಸ್ಥಿತಿ, ಬಜೆಟ್ ಮತ್ತು ಪೂರ್ಣತೆ % ತೋರಿಸಿ.',
+            'ನನ್ನ ಪ್ರದೇಶ ಅಥವಾ ವಲಯದ ಯೋಜನೆಗಳು ಮತ್ತು ಕಾಮಗಾರಿಗಳ ವಿವರ ನೀಡಿ.',
         ],
-        placeholder: 'ಅರ್ಹತೆ, ಆದಾಯ/ವಯಸ್ಸು/BPL ನಿಯಮಗಳು ಅಥವಾ ಅರ್ಜಿ ವಿಧಾನದ ಬಗ್ಗೆ ಕೇಳಿ...',
+        placeholder: 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳು, ಅರ್ಹತೆ ಅಥವಾ ಕಾಮಗಾರಿಗಳ ಬಗ್ಗೆ ಕೇಳಿ...',
         send: 'ಕಳುಹಿಸಿ',
         sending: 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...',
         thinking: 'ಯೋಚಿಸಲಾಗುತ್ತಿದೆ...',
         retrying: 'ಸರ್ವರ್ ಬ್ಯುಸಿಯಾಗಿದೆ, ಮರುಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ...',
         emptyReply: 'ಸಹಾಯಕರಿಂದ ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿಲ್ಲ.',
-        defaultError: 'AI ಯೋಜನೆ ಸಹಾಯಕರನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬ್ಯಾಕೆಂಡ್ ಮತ್ತು Gemini API ಕೀ ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
+        defaultError: 'AI ಸಹಾಯಕರನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬ್ಯಾಕೆಂಡ್ ಮತ್ತು Gemini API ಕೀ ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
     },
 };
 
@@ -258,17 +259,29 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function AiAssistantPage() {
     const user = getStoredUser();
-    const [language, setLanguage] = useState('en');
+    const { lang } = useLanguage();
+    const [language, setLanguage] = useState(lang === 'kn' ? 'kn' : 'en');
     const [messages, setMessages] = useState([
         {
             role: 'assistant',
-            text: COPY.en.greeting(user?.fullName),
+            text: (COPY[lang === 'kn' ? 'kn' : 'en'] || COPY.en).greeting(user?.fullName),
         },
     ]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
     const [retrying, setRetrying] = useState(false);
     const [error, setError] = useState('');
+
+    useEffect(() => {
+        const nextLang = lang === 'kn' ? 'kn' : 'en';
+        setLanguage(nextLang);
+        setMessages((prev) => {
+            if (prev.length === 1 && prev[0].role === 'assistant') {
+                return [{ role: 'assistant', text: (COPY[nextLang] || COPY.en).greeting(user?.fullName) }];
+            }
+            return prev;
+        });
+    }, [lang, user?.fullName]);
 
     const t = COPY[language] || COPY.en;
 
@@ -303,6 +316,9 @@ export default function AiAssistantPage() {
                     age: user.age ?? null,
                     annualIncome: user.annualIncome ?? null,
                     bpl: Boolean(user.bpl),
+                    gender: user.gender ?? null,
+                    occupation: user.occupation ?? null,
+                    category: user.category ?? user.targetCategory ?? null,
                     pincode: user.pincode ?? null,
                     zone: user.zone ?? null,
                 }

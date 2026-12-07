@@ -75,7 +75,7 @@ const COPY = {
         insightDelayed: (status, progress, area) =>
             `Status flagged as "${status}" at ${progress}% progress. Priority execution review recommended for ${area || 'Bengaluru'}.`,
         insightNearDone: (progress) =>
-            `At ${progress}% progress, this project is in its final phase and approaching commissioning.`,
+            `${progress}% progress, this project is in its final phase and approaching commissioning.`,
         insightActive: (progress, agency) =>
             `Execution is progressing at ${progress}% under ${agency || 'BBMP'}.`,
         insightBudget: (budget, category, area) =>
@@ -225,7 +225,9 @@ function ProjectMarker({ project, isSelected, onSelect, completeSuffix, defaultA
                     <div style={{ fontSize: 11, color: meta.color, fontWeight: 'bold' }}>
                         {meta.symbol} {meta.label}
                     </div>
-                    <strong style={{ fontSize: 13, display: 'block', marginTop: 2 }}>{project.title}</strong>
+                    <strong style={{ fontSize: 13, display: 'block', marginTop: 2 }}>
+                        #{project.id} · {project.title}
+                    </strong>
                     <div style={{ fontSize: 12, color: '#555', marginTop: 2 }}>
                         📍 {project.area || defaultArea} · {project.progressPercentage ?? 0}% {completeSuffix}
                     </div>
@@ -302,11 +304,13 @@ export default function ProjectsPage() {
     const normalizeDbProject = useCallback((raw, index) => {
         const progressVal = raw?.progressPercentage ?? raw?.progress ?? raw?.completionPercentage ?? 0;
         const budgetVal = raw?.budgetInCrores ?? raw?.budget ?? raw?.estimatedBudget ?? 0;
+        const resolvedId = raw?.id ?? raw?.projectId ?? raw?.project_id ?? index + 1;
+        const rawTitle = raw?.title ?? raw?.name ?? t.projectFallbackTitle(index);
 
         const baseProject = {
             ...raw,
-            id: raw?.id ?? raw?.projectId ?? `db-${index}`,
-            title: raw?.title ?? raw?.name ?? t.projectFallbackTitle(index),
+            id: resolvedId,
+            title: String(rawTitle),
             description: raw?.description ?? raw?.summary ?? '',
             agency: raw?.agency ?? raw?.department ?? raw?.implementingAgency ?? t.defaultAgency,
             category: raw?.category ?? raw?.sector ?? t.defaultCategory,
@@ -393,6 +397,7 @@ export default function ProjectsPage() {
             if (!matchesCat) return false;
             if (!q) return true;
             return (
+                String(p.id).toLowerCase().includes(q) ||
                 p.title?.toLowerCase().includes(q) ||
                 p.area?.toLowerCase().includes(q) ||
                 p.agency?.toLowerCase().includes(q) ||
@@ -509,7 +514,7 @@ export default function ProjectsPage() {
             relatedId: String(selectedProject.id),
             relatedName: selectedProject.title,
             complaintCategory,
-            description: `${heading}Project: ${selectedProject.title} | Area: ${selectedProject.area} | Agency: ${selectedProject.agency}\n\n${complaintDescription.trim()}`,
+            description: `${heading}Project ID: #${selectedProject.id} | Project: ${selectedProject.title} | Area: ${selectedProject.area} | Agency: ${selectedProject.agency}\n\n${complaintDescription.trim()}`,
             schemeReceived: false,
             amountReceived: null,
         };
@@ -691,12 +696,15 @@ export default function ProjectsPage() {
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                                         <div>
                                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                                                <span className="badge">ID #{selectedProject.id}</span>
                                                 <span className="badge" style={{ background: selectedProject.symbolMeta?.color, color: '#fff' }}>
                                                     {selectedProject.symbolMeta?.symbol} {selectedProject.category}
                                                 </span>
                                                 <span className="badge">{selectedProject.status}</span>
                                             </div>
-                                            <h3 style={{ margin: '8px 0 4px', fontSize: 18 }}>{selectedProject.title}</h3>
+                                            <h3 style={{ margin: '8px 0 4px', fontSize: 18 }}>
+                                                #{selectedProject.id} · {selectedProject.title}
+                                            </h3>
                                             <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>
                                                 📍 {selectedProject.area} · {selectedProject.agency} · ₹{Number(selectedProject.budgetInCrores || 0).toLocaleString()} Cr
                                             </p>
@@ -935,9 +943,9 @@ export default function ProjectsPage() {
                                         }}
                                         onClick={() => focusOnProject(project)}
                                     >
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                                             <strong style={{ fontSize: 14 }}>
-                                                {project.symbolMeta?.symbol} {project.title}
+                                                {project.symbolMeta?.symbol} #{project.id} · {project.title}
                                             </strong>
                                             <span className="badge">{project.progressPercentage}%</span>
                                         </div>

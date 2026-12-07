@@ -1,5 +1,6 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { getStoredUser, logoutUser } from '../api/auth';
+import NotificationBell from './NotificationBell';
 
 export function BrandLogo() {
     return (
@@ -89,6 +90,7 @@ export default function Navbar() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                     {user ? (
                         <>
+                            <NotificationBell />
                             <span className="badge">
                                 {user.fullName} · {user.role || 'CITIZEN'}
                             </span>
